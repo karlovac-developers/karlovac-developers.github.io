@@ -14,9 +14,20 @@ export function searchKey(text: string): string {
   return text.toLocaleLowerCase('hr').replace(/đ/g, 'd').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 }
 
-/** Nearest first; companies at the same distance by name, in Croatian order. */
-export function sortCompanies<T extends { data: { km: number; name: string } }>(list: T[]): T[] {
-  return [...list].sort((a, b) => a.data.km - b.data.km || a.data.name.localeCompare(b.data.name, 'hr'));
+type Sortable = { data: { km: number; name: string; website?: string; email?: string } };
+
+/** True when the company published a website or an email. */
+export function hasContact(c: Sortable): boolean {
+  return Boolean(c.data.website || c.data.email);
+}
+
+/** Nearest first; at the same distance, companies you can contact first,
+ *  then by name in Croatian order. */
+export function sortCompanies<T extends Sortable>(list: T[]): T[] {
+  return [...list].sort((a, b) =>
+    a.data.km - b.data.km
+    || Number(hasContact(b)) - Number(hasContact(a))
+    || a.data.name.localeCompare(b.data.name, 'hr'));
 }
 
 /** Categories with at least one company, in COMPANY_CATEGORIES order. */

@@ -17,3 +17,13 @@ test('only categories that have a company are in use, in the fixed order', () =>
 test('search keys ignore case and Croatian diacritics', () => {
   assert.equal(searchKey('Rok ČERNIČ Đurđa Šiško Žižić'), 'rok cernic durda sisko zizic');
 });
+
+test('at the same distance, companies with a website or email come first', () => {
+  const list = [
+    { data: { km: 0, name: 'A', website: undefined, email: undefined } },
+    { data: { km: 0, name: 'B', website: 'https://b.hr', email: undefined } },
+    { data: { km: 0, name: 'C', website: undefined, email: 'info@c.hr' } },
+    { data: { km: 6, name: 'D', website: 'https://d.hr', email: undefined } },
+  ];
+  assert.deepEqual(sortCompanies(list).map((c) => c.data.name), ['B', 'C', 'A', 'D']);
+});
