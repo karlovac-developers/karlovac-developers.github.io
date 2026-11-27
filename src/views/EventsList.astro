@@ -41,7 +41,6 @@ const groupByYear = (events: EventEntry[]) => {
   <section class="g-bg-white g-section">
     <div class="g-container">
       <div class="g-section-head">
-        <span class="g-eyebrow">{t(locale, 'comingUp')}</span>
         <h2>{t(locale, 'upcomingEvents')}</h2>
         <p class="g-lead">{t(locale, 'upcomingLead')}</p>
         <div class="g-row" style="margin-top:var(--space-3)"><CalendarSubscribe small /></div>
@@ -61,7 +60,7 @@ const groupByYear = (events: EventEntry[]) => {
   {past.length > 0 && (
     <section class="g-bg-tertiary g-section">
       <div class="g-container">
-        <div class="g-section-head"><span class="g-eyebrow">{t(locale, 'lookingBack')}</span><h2>{t(locale, 'pastEvents')}</h2></div>
+        <div class="g-section-head"><h2>{t(locale, 'pastEvents')}</h2></div>
         <div class="g-stack" style="margin-top:var(--space-4);gap:var(--space-3)">
           {groupByYear(past).map((group) => (
             <>

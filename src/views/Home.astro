@@ -57,7 +57,6 @@ const extAttrs = (url: string) => (external(url) ? { rel: 'noopener', target: '_
   <section class="g-hero">
     <div class="g-container g-hero__grid">
       <div class="g-hero__content">
-        {h.hero.eyebrow && <span class="g-eyebrow">{pick(locale, h.hero.eyebrow)}</span>}
         <h1>{pick(locale, h.hero.title)}</h1>
         <p class="g-hero__lead">{pick(locale, h.hero.lead)}</p>
         <div class="g-row">
@@ -89,7 +88,6 @@ const extAttrs = (url: string) => (external(url) ? { rel: 'noopener', target: '_
     <section class="g-bg-white g-section">
       <div class="g-container">
         <div class="g-section-head">
-          {h.featuresHead.eyebrow && <span class="g-eyebrow">{pick(locale, h.featuresHead.eyebrow)}</span>}
           <h2>{pick(locale, h.featuresHead.title)}</h2>
           {h.featuresHead.lead && <p class="g-lead">{pick(locale, h.featuresHead.lead)}</p>}
         </div>
@@ -141,7 +139,6 @@ const extAttrs = (url: string) => (external(url) ? { rel: 'noopener', target: '_
       <div class="g-container">
         <div class="g-row" style="justify-content:space-between;align-items:flex-end">
           <div class="g-section-head">
-            <span class="g-eyebrow">{t(locale, 'jobs.subtitle')}</span>
             <h2>{t(locale, 'home.jobs.title')}</h2>
           </div>
           <a class="g-btn g-btn--ghost" href={pageHref(locale, '/jobs/')}>{t(locale, 'home.jobs.all')}</a>
@@ -158,7 +155,6 @@ const extAttrs = (url: string) => (external(url) ? { rel: 'noopener', target: '_
       <div class="g-container">
         <div class="g-row" style="justify-content:space-between;align-items:flex-end">
           <div class="g-section-head">
-            <span class="g-eyebrow">{t(locale, 'fromTheBlog')}</span>
             <h2>{t(locale, 'latestFromCommunity')}</h2>
           </div>
           <a class="g-btn g-btn--ghost" href={pageHref(locale, '/blog/')}>{t(locale, 'readTheBlog')} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
@@ -174,7 +170,6 @@ const extAttrs = (url: string) => (external(url) ? { rel: 'noopener', target: '_
     <section class="g-bg-tertiary g-section">
       <div class="g-container">
         <div class="g-section-head g-section-head--center">
-          <span class="g-eyebrow">{t(locale, 'home.team.eyebrow')}</span>
           <h2>{t(locale, 'home.team.title')}</h2>
           <p class="g-lead">{t(locale, 'home.team.lead')}</p>
         </div>
@@ -192,7 +187,6 @@ const extAttrs = (url: string) => (external(url) ? { rel: 'noopener', target: '_
     <section class="g-bg-white g-section">
       <div class="g-container">
         <div class="g-section-head g-section-head--center">
-          {h.testimonialsHead.eyebrow && <span class="g-eyebrow">{pick(locale, h.testimonialsHead.eyebrow)}</span>}
           <h2>{pick(locale, h.testimonialsHead.title)}</h2>
           {h.testimonialsHead.lead && <p class="g-lead">{pick(locale, h.testimonialsHead.lead)}</p>}
         </div>
@@ -217,7 +211,6 @@ const extAttrs = (url: string) => (external(url) ? { rel: 'noopener', target: '_
 
   <section class="g-bg-wash g-section">
     <div class="g-container" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:1rem">
-      <span class="g-eyebrow">{h.getInvolved.eyebrow ? pick(locale, h.getInvolved.eyebrow) : t(locale, 'home.involved.eyebrow')}</span>
       <h2 style="margin:0;max-width:40rem">{pick(locale, h.getInvolved.title)}</h2>
       <p style="margin:0;color:var(--ink-700);max-width:38rem">{pick(locale, h.getInvolved.lead)}</p>
       <div class="g-row" style="justify-content:center">

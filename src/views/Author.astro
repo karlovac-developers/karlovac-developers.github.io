@@ -28,7 +28,7 @@ const posts = (await safeCollection('blog'))
       </div>
       {posts.length > 0 && (
         <>
-          <div class="g-section-head"><span class="g-eyebrow">{t(locale, 'posts')}</span><h2>{t(locale, 'writtenBy').replace('{name}', entry.data.title)}</h2></div>
+          <div class="g-section-head"><h2>{t(locale, 'writtenBy').replace('{name}', entry.data.title)}</h2></div>
           <div class="g-grid-3" style="margin-top:var(--space-4)">
             {posts.map((p) => <PostCard post={p} />)}
           </div>

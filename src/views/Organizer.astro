@@ -16,7 +16,7 @@ const { Content } = await render(entry);
 ---
 
 <BaseLayout langRule={{ entryLang: entry.data.lang }} title={d.title} description={d.description}>
-  <PageHero lang={entryLang} mock={entry.data.mock} eyebrow={d.role ?? t(locale, 'eyebrowOrganizer')} backHref={`/${SECTIONS_MAP.team}/`} backLabel={t(locale, 'allOrganizers')} title={d.title} />
+  <PageHero lang={entryLang} mock={entry.data.mock} backHref={`/${SECTIONS_MAP.team}/`} backLabel={t(locale, 'allOrganizers')} title={d.title} lead={d.role} />
   <section class="g-bg-white g-section">
     <div class="g-container">
       <div class="g-article">

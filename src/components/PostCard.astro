@@ -7,8 +7,9 @@ import { safeCollection } from '../lib/collections';
 import { pageHref, formatDate, getLocale } from '../i18n/index.ts';
 const locale = getLocale(Astro);
 
-interface Props { post: CollectionEntry<'blog'> }
-const { post } = Astro.props;
+interface Props { post: CollectionEntry<'blog'>; /** Heading level of the title: h2 when the list sits directly under the page's h1. */ level?: 'h2' | 'h3' }
+const { post, level = 'h3' } = Astro.props;
+const Heading = level;
 const d = post.data;
 const href = pageHref(locale, `/blog/${post.id}/`);
 // Mirror of the Hugo card's date guard: this component can render date-less
@@ -32,7 +33,7 @@ const lang = d.lang !== locale ? d.lang : undefined;
     {(month || names.length > 0) && (
       <span class="g-card__eyebrow">{month}{month && names.length > 0 && ' · '}{names.length > 0 && names.join(', ')}</span>
     )}
-    <h3 class="g-card__title"><a href={href} lang={lang}>{d.title}</a> {d.mock && <MockBadge />}</h3>
+    <Heading class="g-card__title"><a href={href} lang={lang}>{d.title}</a> {d.mock && <MockBadge />}</Heading>
     {d.description && <div class="g-card__text" lang={lang}>{d.description}</div>}
     {d.tags.length > 0 && (
       <div class="g-card__footer">

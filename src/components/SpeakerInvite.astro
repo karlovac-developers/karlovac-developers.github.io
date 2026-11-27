@@ -7,7 +7,7 @@ const locale = getLocale(Astro);
 const invite = FEATURES.speakers;
 ---
 {invite && (
-  <div class="g-persona g-persona--primary">
+  <div class="g-persona g-persona--primary kd-invite">
     <span class="g-medallion g-medallion--lg" aria-hidden="true"><i class="fa-solid fa-microphone-lines"></i></span>
     <div>
       <div class="g-persona__name"><a href={pageHref(locale, '/give-a-talk/')} style="color:inherit">{t(locale, 'speakerInviteTitle')} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>

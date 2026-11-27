@@ -71,8 +71,8 @@ const eventLd = jsonld(buildEventLd({
             <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> {t(locale, 'allEvents')}
           </a>
         </div>
-        <span class="g-eyebrow">{dateStr}{d.time && ` · ${d.time}`}</span>
-        <h1 style="margin:.5rem 0 0"><span lang={entryLang}>{d.title}</span>{d.mock && <> <MockBadge /></>}{d.cancelled ? <> <span class="g-badge g-badge--danger" style="vertical-align:middle;font-size:var(--text-sm)">{t(locale, 'eventCancelled')}</span></> : d.planning ? <> <span class="g-badge g-badge--soft" style="vertical-align:middle;font-size:var(--text-sm)">{t(locale, 'eventPlanning')}</span></> : null}</h1>
+        <h1><span lang={entryLang}>{d.title}</span>{d.mock && <> <MockBadge /></>}{d.cancelled ? <> <span class="g-badge g-badge--danger" style="vertical-align:middle;font-size:var(--text-sm)">{t(locale, 'eventCancelled')}</span></> : d.planning ? <> <span class="g-badge g-badge--soft" style="vertical-align:middle;font-size:var(--text-sm)">{t(locale, 'eventPlanning')}</span></> : null}</h1>
+        <p class="kd-event-when"><i class="fa-regular fa-calendar" aria-hidden="true"></i> {dateStr}{d.time && ` · ${d.time}`}</p>
       </div>
     </header>
     <div class="g-container g-section--sm">

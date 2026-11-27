@@ -1,6 +1,6 @@
 ---
 import { SITE, FOOTER, SOCIAL, isOn } from '../config';
-import { pick, pageHref, getLocale } from '../i18n/index.ts';
+import { t, pick, pageHref, getLocale } from '../i18n/index.ts';
 const locale = getLocale(Astro);
 const year = new Date().getFullYear();
 const social = SOCIAL.filter((s) => isOn(s.feature));
@@ -43,7 +43,7 @@ const external = (url: string) => /^https?:/.test(url);
   <div class="g-footer__bottom">
     <div class="g-container">
       <span>© {year} {pick(locale, SITE.title)}</span>
-      <span><a href={FOOTER.credit.url} rel="noopener">{FOOTER.credit.label}</a></span>
+      <span><a href={FOOTER.credit.url} rel="noopener">{t(locale, 'footer.credit')}</a></span>
       <span>{pick(locale, FOOTER.tagline)}</span>
     </div>
   </div>

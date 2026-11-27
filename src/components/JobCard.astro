@@ -6,8 +6,9 @@ import MockBadge from './MockBadge.astro';
 import { t, formatDate, getLocale } from '../i18n/index.ts';
 const locale = getLocale(Astro);
 
-interface Props { job: CollectionEntry<'jobs'> }
-const { job } = Astro.props;
+interface Props { job: CollectionEntry<'jobs'>; level?: 'h2' | 'h3' }
+const { job, level = 'h3' } = Astro.props;
+const Heading = level;
 const d = job.data;
 const lang = d.lang !== locale ? d.lang : undefined;
 const external = d.link.startsWith('https://');
@@ -20,7 +21,7 @@ const external = d.link.startsWith('https://');
       <span class="g-badge g-badge--soft">{t(locale, `jobs.type.${d.type}`)}</span>
       {d.mock && <MockBadge />}
     </div>
-    <h3 class="g-card__title" lang={lang}>{d.role}</h3>
+    <Heading class="g-card__title" lang={lang}>{d.role}</Heading>
     <div class="g-meta-line">
       {d.company && <span lang={lang}><i class="fa-solid fa-building" aria-hidden="true"></i> {d.company}</span>}
       <span lang={lang}><i class="fa-solid fa-location-dot" aria-hidden="true"></i> {d.location}</span>

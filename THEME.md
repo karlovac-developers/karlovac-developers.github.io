@@ -63,6 +63,12 @@ Changes that apply to every converted file are listed once:
 | `src/content.config.ts` | `lang` and `mock` on collections; `jobs`, `companies` and `heroPhotos` collections (`file()` loader); `openToTalks` and `topics` on speakers; `events` loader wrapped by `withMeetupEvents()` | Content model in the design |
 | `astro.config.mjs` | `site`, `trailingSlash: 'always'`, `i18n` block | Language routing |
 | `src/styles/tokens/fonts.css`, `src/styles/fonts/` | Quantico files and rules replaced by bundled Exo 2 (latin, latin-ext); README notes the source | Quantico has no Croatian letters (design decision 28) |
+| `src/components/PageHero.astro` (again) | `eyebrow` prop still accepted but no longer rendered | Kickers above headings are dropped site-wide |
+| `src/components/PostCard.astro`, `JobCard.astro` | Optional `level` prop (`h2` or `h3`) for the title | Lists directly under the page `h1` skipped a heading level |
+| `src/components/Footer.astro` | Credit text from `footer.credit` | English-only in both locales |
+| `src/components/SpeakerInvite.astro` | Extra class `kd-invite` | Styled apart from a speaker card in `site.css` |
+| `src/styles/components.css` | `.g-persona` loses its left bar (`.g-persona--primary` gets a full border and a tint); `.g-doc-toc a` loses its left border | One-sided bars are a banned pattern |
+| `src/views/Home.astro`, `EventsList`, `Venue`, `Author`, `Speaker`, `Event`, `Organizer`, `BlogList`, `Tag`, `Jobs`, `VenuesIndex` | Eyebrow spans removed; event date is a line under the `h1`; organizer role is the hero lead; list cards pass `level="h2"` | As above |
 | `src/views/Talks.astro`, `VenuesIndex.astro`, `components/OrganizerCard.astro`, `lib/talks.ts` | Mock label on mock talks (from the parent event), venues and organizers | Mock content must show the label in lists too |
 | `src/views/Post.astro` | "About the author(s)" via `post.aboutAuthor(s)` | Was English-only |
 | `src/pages/404.astro` | One Croatian `h1`, the English block an `h2` with `lang="en"`; content in the full-width `.g-container` | One h1 per page; aligned with the header |

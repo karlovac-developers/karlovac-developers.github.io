@@ -52,7 +52,7 @@ const sec = SECTIONS.jobs;
       >{countText(jobs.length)}</p>
 
       {jobs.length > 0
-        ? <div class="kd-jobs" data-jobs-list>{jobs.map((j) => <JobCard job={j} />)}</div>
+        ? <div class="kd-jobs" data-jobs-list>{jobs.map((j) => <JobCard job={j} level="h2" />)}</div>
         : <p>{t(locale, 'jobs.empty')}</p>}
     </div>
   </section>

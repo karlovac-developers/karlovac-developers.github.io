@@ -28,7 +28,7 @@ const events = (await safeCollection('events'))
       </div>
       {events.length > 0 && (
         <>
-          <div class="g-section-head"><span class="g-eyebrow">{t(locale, 'eyebrowEvents')}</span><h2>{t(locale, 'sessionsBy').replace('{name}', entry.data.title)}</h2></div>
+          <div class="g-section-head"><h2>{t(locale, 'sessionsBy').replace('{name}', entry.data.title)}</h2></div>
           <div class="g-stack" style="margin-top:var(--space-4);gap:var(--space-3)">
             {events.map((e) => <EventRow event={e} />)}
           </div>

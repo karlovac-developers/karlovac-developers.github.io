@@ -22,7 +22,7 @@ const { label, current, total, count, posts } = Astro.props;
   <section class="g-bg-white g-section">
     <div class="g-container">
       <div class="g-grid-3">
-        {posts.map((p) => <PostCard post={p} />)}
+        {posts.map((p) => <PostCard post={p} level="h2" />)}
       </div>
       <Pagination current={current} total={total} base={`/tags/${tag}/`} />
     </div>

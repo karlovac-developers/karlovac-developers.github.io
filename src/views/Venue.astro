@@ -37,7 +37,7 @@ const events = (await safeCollection('events'))
         )}
         {(d.wheelchair || d.transit || d.parking || d.access) && (
           <>
-            <div class="g-section-head" style="margin-top:var(--space-4)"><span class="g-eyebrow">{t(locale, 'eyebrowVenue')}</span><h2 style="font-size:var(--text-xl)">{t(locale, 'gettingThere')}</h2></div>
+            <div class="g-section-head" style="margin-top:var(--space-4)"><h2 style="font-size:var(--text-xl)">{t(locale, 'gettingThere')}</h2></div>
             {d.wheelchair && <p><span class="g-badge g-badge--success g-badge--soft"><i class="fa-solid fa-wheelchair" aria-hidden="true"></i> {t(locale, 'wheelchairAccessible')}</span></p>}
             <div class="g-meta-line" style="flex-direction:column;align-items:flex-start;gap:.4rem">
               {d.transit && <span><i class="fa-solid fa-train-subway" aria-hidden="true"></i> <strong>{t(locale, 'transit')}:</strong> {d.transit}</span>}
@@ -50,7 +50,7 @@ const events = (await safeCollection('events'))
       </div>
       {events.length > 0 && (
         <>
-          <div class="g-section-head"><span class="g-eyebrow">{t(locale, 'eyebrowEvents')}</span><h2>{t(locale, 'venueEvents')}</h2></div>
+          <div class="g-section-head"><h2>{t(locale, 'venueEvents')}</h2></div>
           <div class="g-stack" style="margin-top:var(--space-4);gap:var(--space-3)">
             {events.map((e) => <EventRow event={e} />)}
           </div>

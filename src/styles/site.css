@@ -79,3 +79,51 @@
 
 /* ── SPEAKERS OPEN TO TALKS ── */
 .kd-open-talks__topics { gap: 0.4rem; align-items: center; margin-top: var(--space-2); }
+
+/* ── TYPE ── */
+h1, h2, h3 { text-wrap: balance; }
+p, li, figcaption { text-wrap: pretty; }
+/* Long-form text stays near 70 characters a line. */
+.g-prose > p, .g-prose li, .g-callout__body p, .g-event__body p { max-width: 70ch; }
+
+/* ── HEADER NAV: one line from the desktop breakpoint up ── */
+@media (min-width: 921px) {
+  .g-nav { gap: var(--space-3); }
+  .g-navlinks { gap: 0; }
+  .g-navlinks a { white-space: nowrap; padding-inline: 0.7rem; }
+  .g-navlinks__caret { margin-left: 0.3rem; }
+  .g-nav__cta { margin-left: 0; white-space: nowrap; }
+}
+@media (min-width: 921px) and (max-width: 1100px) {
+  .g-navlinks a { padding-inline: 0.5rem; font-size: var(--text-sm); }
+}
+
+/* ── FOOTER: readable links on the dark band ── */
+.g-footer__bottom a { color: var(--ink-300); text-decoration: underline; text-underline-offset: 0.2em; }
+.g-footer__bottom a:hover { color: var(--white); }
+.g-footer__col ul { gap: 0; }
+.g-footer__col a { display: inline-block; padding-block: 0.3rem; }
+
+/* ── TOUCH TARGETS ── */
+a:has(> .fa-arrow-left) { min-height: 1.75rem; }
+.g-filter { min-height: 2.25rem; padding-inline: 0.9rem; }
+
+/* ── EVENT PAGE: the date sits under the title ── */
+.kd-event-when { margin: var(--space-2) 0 0; font-size: var(--text-md); font-weight: var(--weight-medium); color: var(--ink-700); }
+.kd-event-when i { color: var(--gold-700); margin-right: 0.35em; }
+
+/* Card meta (month and authors) reads as plain text, not as a label. */
+.g-card__eyebrow { font-family: var(--font-sans); font-size: var(--text-sm); font-weight: var(--weight-medium); letter-spacing: 0; text-transform: none; color: var(--text-muted); }
+
+/* ── CONTRAST on the champagne wash ── */
+.g-bg-wash, .g-hero, .g-pagehero, .g-event__date, .g-notice { --text-muted: var(--ink-600); }
+.g-event__dow { color: var(--gold-700); }
+.g-bg-wash .g-btn--outline:not(:hover), .g-hero .g-btn--outline:not(:hover), .g-pagehero .g-btn--outline:not(:hover) { color: var(--gold-700); border-color: var(--gold-700); }
+
+/* ── SPEAKER INVITE: a dashed placeholder, not a speaker ── */
+.kd-invite.g-persona--primary { background: transparent; border: 2px dashed var(--gold-500); box-shadow: none; }
+
+/* ── MOCK LABEL spacing ── */
+.kd-mock { margin-inline-start: 0.5em; }
+.g-persona__name .kd-mock, .g-org__name .kd-mock { margin-inline-start: 0.6em; }
+.kd-btn-mock .kd-mock { margin-inline-start: 0.2em; background: transparent; color: inherit; }
