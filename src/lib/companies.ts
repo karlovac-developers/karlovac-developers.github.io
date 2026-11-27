@@ -6,7 +6,7 @@ export const COMPANY_CATEGORIES = ['software', 'infrastructure', 'web', 'games',
 export type CompanyCategory = (typeof COMPANY_CATEGORIES)[number];
 
 /** Date of the last update of src/data/companies.json, shown on the page. */
-export const COMPANIES_UPDATED = '2026-11-27';
+export const COMPANIES_UPDATED = '2026-11-28';
 
 /** Search key: lower case without diacritics, so "cernic" finds "Černič".
  *  public/scripts/companies-filter.js folds the query the same way. */

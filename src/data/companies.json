@@ -34,23 +34,6 @@
     "source": "CompanyWall"
   },
   {
-    "id": "triton-it",
-    "name": "Triton IT d.o.o.",
-    "category": "software",
-    "description": {
-      "hr": "Računalno programiranje",
-      "en": "Computer programming"
-    },
-    "town": "Karlovac",
-    "country": "HR",
-    "km": 0,
-    "employees": 3,
-    "founded": 2002,
-    "website": "https://triton-it.hr",
-    "inactive": false,
-    "source": "CompanyWall"
-  },
-  {
     "id": "a-do-z-softing",
     "name": "A do Z - Softing d.o.o.",
     "category": "software",
@@ -178,22 +161,6 @@
     "source": "openit.hr; CompanyWall"
   },
   {
-    "id": "bmb-netkom",
-    "name": "BMB-Netkom d.o.o.",
-    "category": "infrastructure",
-    "description": {
-      "hr": "Računalni inženjering i mreže",
-      "en": "Computer engineering and networking"
-    },
-    "town": "Karlovac",
-    "country": "HR",
-    "km": 0,
-    "founded": 1992,
-    "website": "https://bmbnet.hr",
-    "inactive": false,
-    "source": "CompanyWall"
-  },
-  {
     "id": "teramix",
     "name": "Teramix (obrt)",
     "category": "infrastructure",
@@ -204,23 +171,6 @@
     "town": "Karlovac",
     "country": "HR",
     "km": 0,
-    "inactive": false,
-    "source": "CompanyWall"
-  },
-  {
-    "id": "pcelice",
-    "name": "Pčelice d.o.o.",
-    "category": "games",
-    "description": {
-      "hr": "Registrirana glavna djelatnost je programiranje videoigara",
-      "en": "Registered main activity is video game programming"
-    },
-    "town": "Karlovac",
-    "country": "HR",
-    "km": 0,
-    "employees": 8,
-    "founded": 2003,
-    "website": "https://pcelice.hr",
     "inactive": false,
     "source": "CompanyWall"
   },
