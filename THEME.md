@@ -60,7 +60,7 @@ Changes that apply to every converted file are listed once:
 | `src/pages/events/[slug].astro` → `views/Event` (Meetup) | "Event on Meetup" link when `meetupUrl` is set; venue links to Meetup for synced events | Synced events have no venue |
 | `src/components/HeroCarousel.astro` | Caption links to the photo's source; "illustrative photo" only on mocks | Photos are the group's own Meetup photos |
 | `src/config.ts` | Rewritten: text as `{ hr, en }` pairs, `STRINGS` moved to `src/i18n/ui.ts`, `FEATURES`, job and Meetup constants, `isOn()`, site navigation and home content | Bilingual config |
-| `src/content.config.ts` | `lang` and `mock` on collections; `jobs` and `heroPhotos` collections (`file()` loader); `events` loader wrapped by `withMeetupEvents()` | Content model in the design |
+| `src/content.config.ts` | `lang` and `mock` on collections; `jobs`, `companies` and `heroPhotos` collections (`file()` loader); `openToTalks` and `topics` on speakers; `events` loader wrapped by `withMeetupEvents()` | Content model in the design |
 | `astro.config.mjs` | `site`, `trailingSlash: 'always'`, `i18n` block | Language routing |
 | `src/styles/tokens/fonts.css`, `src/styles/fonts/` | Quantico files and rules replaced by bundled Exo 2 (latin, latin-ext); README notes the source | Quantico has no Croatian letters (design decision 28) |
 

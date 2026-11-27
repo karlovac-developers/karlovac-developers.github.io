@@ -1,0 +1,549 @@
+[
+  {
+    "id": "infinum",
+    "name": "Infinum d.o.o.",
+    "category": "software",
+    "description": {
+      "hr": "Digitalna agencija: web i mobilne aplikacije, dizajn proizvoda",
+      "en": "Digital product agency: web & mobile apps, product design"
+    },
+    "town": "Karlovac",
+    "country": "HR",
+    "km": 0,
+    "employees": 244,
+    "founded": 2005,
+    "website": "https://infinum.com",
+    "inactive": false,
+    "source": "CompanyWall; Index.hr"
+  },
+  {
+    "id": "devlab",
+    "name": "devlab d.o.o. (d3vlab)",
+    "category": "software",
+    "description": {
+      "hr": "IT usluge i razvoj softvera",
+      "en": "IT services and software development"
+    },
+    "town": "Karlovac",
+    "country": "HR",
+    "km": 0,
+    "employees": 8,
+    "founded": 2015,
+    "website": "https://d3vlab.com",
+    "inactive": false,
+    "source": "CompanyWall"
+  },
+  {
+    "id": "triton-it",
+    "name": "Triton IT d.o.o.",
+    "category": "software",
+    "description": {
+      "hr": "Računalno programiranje",
+      "en": "Computer programming"
+    },
+    "town": "Karlovac",
+    "country": "HR",
+    "km": 0,
+    "employees": 3,
+    "founded": 2002,
+    "website": "https://triton-it.hr",
+    "inactive": false,
+    "source": "CompanyWall"
+  },
+  {
+    "id": "a-do-z-softing",
+    "name": "A do Z - Softing d.o.o.",
+    "category": "software",
+    "description": {
+      "hr": "Softver i IT usluge",
+      "en": "Software and IT services"
+    },
+    "town": "Karlovac",
+    "country": "HR",
+    "km": 0,
+    "employees": 5,
+    "founded": 1994,
+    "inactive": false,
+    "source": "CompanyWall"
+  },
+  {
+    "id": "insoft",
+    "name": "InSoft d.o.o.",
+    "category": "software",
+    "description": {
+      "hr": "Softver i IT usluge",
+      "en": "Software and IT services"
+    },
+    "town": "Karlovac",
+    "country": "HR",
+    "km": 0,
+    "employees": 1,
+    "founded": 2013,
+    "website": "https://insoft.hr",
+    "inactive": false,
+    "source": "CompanyWall"
+  },
+  {
+    "id": "klik",
+    "name": "KLIK d.o.o.",
+    "category": "software",
+    "description": {
+      "hr": "Računalno programiranje",
+      "en": "Computer programming"
+    },
+    "town": "Karlovac",
+    "country": "HR",
+    "km": 0,
+    "employees": 1,
+    "founded": 2011,
+    "email": "info@klik-doo.hr",
+    "inactive": false,
+    "source": "CompanyWall; Fininfo"
+  },
+  {
+    "id": "qubit",
+    "name": "QUBIT d.o.o.",
+    "category": "software",
+    "description": {
+      "hr": "Računalno programiranje",
+      "en": "Computer programming"
+    },
+    "town": "Karlovac",
+    "country": "HR",
+    "km": 0,
+    "founded": 2015,
+    "inactive": true,
+    "source": "CompanyWall"
+  },
+  {
+    "id": "code-s",
+    "name": "CODE-S d.o.o.",
+    "category": "software",
+    "description": {
+      "hr": "Računalno programiranje",
+      "en": "Computer programming"
+    },
+    "town": "Karlovac",
+    "country": "HR",
+    "km": 0,
+    "founded": 2023,
+    "inactive": false,
+    "source": "CompanyWall"
+  },
+  {
+    "id": "navigator-ka",
+    "name": "Navigator-KA (obrt)",
+    "category": "software",
+    "description": {
+      "hr": "Računalno programiranje (obrt)",
+      "en": "Computer programming (sole trader)"
+    },
+    "town": "Karlovac",
+    "country": "HR",
+    "km": 0,
+    "founded": 2010,
+    "inactive": false,
+    "source": "CompanyWall"
+  },
+  {
+    "id": "graphlet",
+    "name": "Graphlet (obrt)",
+    "category": "software",
+    "description": {
+      "hr": "Programiranje i IT savjetovanje (obrt)",
+      "en": "Programming and IT consulting (sole trader)"
+    },
+    "town": "Karlovac",
+    "country": "HR",
+    "km": 0,
+    "founded": 2020,
+    "inactive": false,
+    "source": "Fininfo"
+  },
+  {
+    "id": "open-it",
+    "name": "Open IT d.o.o.",
+    "category": "infrastructure",
+    "description": {
+      "hr": "Integracija sustava: od radnih stanica do podatkovnih centara i oblaka, od projektiranja do održavanja",
+      "en": "System integration: workstations to data centres and cloud, design to maintenance"
+    },
+    "town": "Karlovac",
+    "country": "HR",
+    "km": 0,
+    "employees": 8,
+    "founded": 2006,
+    "website": "https://openit.hr",
+    "inactive": false,
+    "source": "openit.hr; CompanyWall"
+  },
+  {
+    "id": "bmb-netkom",
+    "name": "BMB-Netkom d.o.o.",
+    "category": "infrastructure",
+    "description": {
+      "hr": "Računalni inženjering i mreže",
+      "en": "Computer engineering and networking"
+    },
+    "town": "Karlovac",
+    "country": "HR",
+    "km": 0,
+    "founded": 1992,
+    "website": "https://bmbnet.hr",
+    "inactive": false,
+    "source": "CompanyWall"
+  },
+  {
+    "id": "teramix",
+    "name": "Teramix (obrt)",
+    "category": "infrastructure",
+    "description": {
+      "hr": "Hosting, obrada podataka i računalna infrastruktura",
+      "en": "Hosting, data processing and computing infrastructure"
+    },
+    "town": "Karlovac",
+    "country": "HR",
+    "km": 0,
+    "inactive": false,
+    "source": "CompanyWall"
+  },
+  {
+    "id": "pcelice",
+    "name": "Pčelice d.o.o.",
+    "category": "games",
+    "description": {
+      "hr": "Registrirana glavna djelatnost je programiranje videoigara",
+      "en": "Registered main activity is video game programming"
+    },
+    "town": "Karlovac",
+    "country": "HR",
+    "km": 0,
+    "employees": 8,
+    "founded": 2003,
+    "website": "https://pcelice.hr",
+    "inactive": false,
+    "source": "CompanyWall"
+  },
+  {
+    "id": "coming",
+    "name": "Coming d.o.o.",
+    "category": "hardware",
+    "description": {
+      "hr": "Proizvodnja računala i periferne opreme",
+      "en": "Computer and peripheral equipment manufacturing"
+    },
+    "town": "Karlovac",
+    "country": "HR",
+    "km": 0,
+    "founded": 1996,
+    "inactive": false,
+    "source": "CompanyWall"
+  },
+  {
+    "id": "media-met",
+    "name": "Media Met",
+    "category": "web",
+    "description": {
+      "hr": "Web dizajn i razvoj, UX/UI, logotipi",
+      "en": "Web design and development, UX/UI, logos"
+    },
+    "town": "Karlovac",
+    "country": "HR",
+    "km": 0,
+    "founded": 2011,
+    "inactive": false,
+    "source": "The Manifest"
+  },
+  {
+    "id": "revival-digital-agency",
+    "name": "REVIVAL Digital Agency",
+    "category": "web",
+    "description": {
+      "hr": "Web dizajn i razvoj, društvene mreže za male i srednje tvrtke (uglavnom web trgovine)",
+      "en": "Web design and development, social media for SMBs (mostly e-commerce)"
+    },
+    "town": "Karlovac",
+    "country": "HR",
+    "km": 0,
+    "inactive": false,
+    "source": "The Manifest"
+  },
+  {
+    "id": "atekatu",
+    "name": "Atekatu",
+    "category": "web",
+    "description": {
+      "hr": "Web razvoj, UX/UI, mobilne aplikacije",
+      "en": "Web development, UX/UI, mobile apps"
+    },
+    "town": "Karlovac",
+    "country": "HR",
+    "km": 0,
+    "founded": 2022,
+    "inactive": false,
+    "source": "The Manifest"
+  },
+  {
+    "id": "spalig",
+    "name": "Spalig (obrt)",
+    "category": "web",
+    "description": {
+      "hr": "Web stranice, web trgovine i web aplikacije po mjeri",
+      "en": "Custom websites, web shops and web apps"
+    },
+    "town": "Karlovac",
+    "country": "HR",
+    "km": 0,
+    "inactive": false,
+    "source": "Sortlist"
+  },
+  {
+    "id": "maia-digital",
+    "name": "Maia Digital (obrt)",
+    "category": "web",
+    "description": {
+      "hr": "Web dizajn i digitalne usluge",
+      "en": "Web design and digital services"
+    },
+    "town": "Karlovac",
+    "country": "HR",
+    "km": 0,
+    "founded": 2024,
+    "inactive": false,
+    "source": "CompanyWall"
+  },
+  {
+    "id": "primerank",
+    "name": "Primerank",
+    "category": "web",
+    "description": {
+      "hr": "SEO i copywriting agencija",
+      "en": "SEO and copywriting agency"
+    },
+    "town": "Karlovac",
+    "country": "HR",
+    "km": 0,
+    "inactive": false,
+    "source": "Meetup"
+  },
+  {
+    "id": "big-bang",
+    "name": "Big Bang d.o.o.",
+    "category": "software",
+    "description": {
+      "hr": "Računalno programiranje",
+      "en": "Computer programming"
+    },
+    "town": "Duga Resa",
+    "country": "HR",
+    "km": 6,
+    "founded": 2015,
+    "inactive": true,
+    "source": "CompanyWall"
+  },
+  {
+    "id": "caco",
+    "name": "CACO d.o.o.",
+    "category": "software",
+    "description": {
+      "hr": "IT inženjering i programiranje",
+      "en": "IT engineering and programming"
+    },
+    "town": "Duga Resa",
+    "country": "HR",
+    "km": 6,
+    "founded": 1994,
+    "inactive": true,
+    "source": "CompanyWall"
+  },
+  {
+    "id": "lurconis",
+    "name": "Lurconis d.o.o.",
+    "category": "software",
+    "description": {
+      "hr": "Softver i računala",
+      "en": "Software and computers"
+    },
+    "town": "Jastrebarsko",
+    "country": "HR",
+    "km": 21,
+    "website": "https://lurconis.hr",
+    "inactive": false,
+    "source": "Cybo"
+  },
+  {
+    "id": "zoom-ict",
+    "name": "Zoom ICT",
+    "category": "software",
+    "description": {
+      "hr": "Računalno programiranje",
+      "en": "Computer programming"
+    },
+    "town": "Jastrebarsko",
+    "country": "HR",
+    "km": 21,
+    "founded": 2020,
+    "inactive": false,
+    "source": "Fininfo"
+  },
+  {
+    "id": "dev-stuff",
+    "name": "Dev Stuff",
+    "category": "software",
+    "description": {
+      "hr": "Računalno programiranje",
+      "en": "Computer programming"
+    },
+    "town": "Ogulin",
+    "country": "HR",
+    "km": 35,
+    "founded": 2024,
+    "inactive": false,
+    "source": "Fininfo"
+  },
+  {
+    "id": "smiley",
+    "name": "Smiley (obrt)",
+    "category": "software",
+    "description": {
+      "hr": "Programiranje, računalne usluge i IT edukacija",
+      "en": "Programming, computer services and IT training"
+    },
+    "town": "Ogulin",
+    "country": "HR",
+    "km": 35,
+    "founded": 2020,
+    "inactive": false,
+    "source": "CompanyWall"
+  },
+  {
+    "id": "palnet",
+    "name": "Palnet (obrt)",
+    "category": "infrastructure",
+    "description": {
+      "hr": "IT savjetovanje, hosting i softver",
+      "en": "IT consulting, hosting and software"
+    },
+    "town": "Ogulin",
+    "country": "HR",
+    "km": 35,
+    "founded": 2017,
+    "inactive": false,
+    "source": "Fininfo"
+  },
+  {
+    "id": "ronik",
+    "name": "Ronik",
+    "category": "software",
+    "description": {
+      "hr": "Web i e-commerce razvoj, softver po mjeri, IT savjetovanje",
+      "en": "Web and e-commerce development, custom software, IT consulting"
+    },
+    "town": "Samobor",
+    "country": "HR",
+    "km": 37,
+    "inactive": false,
+    "source": "TechBehemoths"
+  },
+  {
+    "id": "caligo-programska-rjesenja",
+    "name": "Caligo programska rješenja",
+    "category": "software",
+    "description": {
+      "hr": "Računalno programiranje",
+      "en": "Computer programming"
+    },
+    "town": "Sveta Nedelja",
+    "country": "HR",
+    "km": 38,
+    "founded": 2014,
+    "inactive": false,
+    "source": "Fininfo"
+  },
+  {
+    "id": "berg-racunalniski-inzeniring",
+    "name": "BERG računalniški inženiring",
+    "category": "software",
+    "description": {
+      "hr": "Računalni inženjering i softver",
+      "en": "Computer engineering and software"
+    },
+    "town": "Metlika",
+    "country": "SI",
+    "km": 26,
+    "website": "https://bergsoftware.si",
+    "inactive": false,
+    "source": "Bizi.si"
+  },
+  {
+    "id": "rok-cernic",
+    "name": "Rok Černič s.p.",
+    "category": "software",
+    "description": {
+      "hr": "Računalno savjetovanje i programiranje",
+      "en": "Computer consulting and programming"
+    },
+    "town": "Metlika",
+    "country": "SI",
+    "km": 26,
+    "inactive": false,
+    "source": "Bizi.si"
+  },
+  {
+    "id": "a-pro-solutions",
+    "name": "A-PRO Solutions d.o.o.",
+    "category": "infrastructure",
+    "description": {
+      "hr": "IT usluge i trgovina",
+      "en": "IT services and trade"
+    },
+    "town": "Metlika",
+    "country": "SI",
+    "km": 26,
+    "inactive": false,
+    "source": "Bizi.si"
+  },
+  {
+    "id": "insilico-media",
+    "name": "Insilico Media d.o.o.",
+    "category": "web",
+    "description": {
+      "hr": "Web usluge i izdavanje softvera",
+      "en": "Web services and software publishing"
+    },
+    "town": "Metlika",
+    "country": "SI",
+    "km": 26,
+    "inactive": false,
+    "source": "Bizi.si"
+  },
+  {
+    "id": "rfsplet",
+    "name": "Rfsplet s.p.",
+    "category": "web",
+    "description": {
+      "hr": "IT, web i online izdavaštvo",
+      "en": "IT, web and online publishing"
+    },
+    "town": "Črnomelj",
+    "country": "SI",
+    "km": 29,
+    "website": "https://rfsplet.net",
+    "inactive": false,
+    "source": "Bizi.si"
+  },
+  {
+    "id": "vidit",
+    "name": "ViDIT s.p.",
+    "category": "infrastructure",
+    "description": {
+      "hr": "IT usluge",
+      "en": "IT services"
+    },
+    "town": "Črnomelj",
+    "country": "SI",
+    "km": 29,
+    "inactive": false,
+    "source": "Bizi.si"
+  }
+]

@@ -7,3 +7,4 @@ __pycache__/
 # Third-party talk transcript and form exports with personal data: never commit.
 docs/gergely_transcript.txt
 docs/presentation/
+/*.csv

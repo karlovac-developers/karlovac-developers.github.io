@@ -2,6 +2,7 @@ import { defineCollection, z } from 'astro:content';
 import { glob, file } from 'astro/loaders';
 import { withMeetupEvents } from './lib/meetup-loader.ts';
 import { MEETUP_ICAL_URL } from './config.ts';
+import { COMPANY_CATEGORIES } from './lib/companies.ts';
 
 /** Front-matter schemas (adapted from the Popular theme, see THEME.md).
  *  Submitted collections gain `lang` (the language the entry is written in)
@@ -198,6 +199,28 @@ const jobs = defineCollection({
   }),
 });
 
+/** Companies directory: one JSON array built by scripts/companies-from-csv.mjs.
+ *  Only public business data; see docs/designs/companies-directory.md. */
+const companies = defineCollection({
+  loader: file('src/data/companies.json'),
+  schema: z.object({
+    id: z.string(),
+    name: z.string(),
+    category: z.enum(COMPANY_CATEGORIES),
+    description: z.object({ hr: z.string().min(1), en: z.string().min(1) }),
+    town: z.string(),
+    country: z.enum(['HR', 'SI']),
+    km: z.number().min(0),
+    employees: z.number().int().positive().optional(),
+    founded: z.number().int().optional(),
+    website: z.string().regex(/^https:\/\//, 'website must start with https://').optional(),
+    email: z.email().optional(),
+    inactive: z.boolean().default(false),
+    source: z.string(),
+    mock,
+  }),
+});
+
 /** Home hero photos. `file` names an image in src/assets/hero/. */
 const heroPhotos = defineCollection({
   loader: file('src/data/hero-photos.json'),
@@ -211,4 +234,4 @@ const heroPhotos = defineCollection({
   }),
 });
 
-export const collections = { blog, events, organizers, authors, speakers, venues, docs, pages, jobs, heroPhotos };
+export const collections = { blog, events, organizers, authors, speakers, venues, docs, pages, jobs, companies, heroPhotos };
