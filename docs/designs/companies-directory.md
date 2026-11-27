@@ -2,7 +2,7 @@
 
 * **Author:** Marko Filipović
 * **Date:** 2026-11-27
-* **Status:** ready for review; prototype approved (`src/pages/tvrtke-prototip.astro`, throwaway)
+* **Status:** implemented on `feature/companies-directory` (2026-11-27)
 
 ## Why
 
