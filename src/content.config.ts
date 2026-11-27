@@ -129,6 +129,8 @@ const speakers = defineCollection({
     mock,
     title: z.string(), // the speaker's name
     role: z.string().optional(),
+    openToTalks: z.boolean().default(false), // signed up, with consent, to be listed as open to giving a talk
+    topics: z.array(z.string()).default([]), // what they would talk about, in the entry's language
     photo: z.string().optional(),
     bio: z.string().optional(),
     website: z.string().optional(),

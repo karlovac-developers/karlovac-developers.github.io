@@ -148,6 +148,12 @@ const hr = {
   'companies.sources': 'Izvori: javni poslovni registri (CompanyWall, Fininfo, Bizi.si), The Manifest i stranice tvrtki. Ažurirano: {date}',
   'companies.empty': 'Nijedna tvrtka ne odgovara odabiru.',
 
+  'speakers.open.title': 'Rado bi održali predavanje',
+  'speakers.open.p': 'Ljudi iz zajednice koji su se sami prijavili kao otvoreni za predavanje. Organizatori susreta i drugih događanja mogu im se javiti.',
+  'speakers.open.topics': 'Teme',
+  'speakers.open.signup': 'Prijavi se kao predavač →',
+  'speakers.open.consent': 'Ovdje se pojavljuje samo tko se sam prijavi, a uklanjamo na zahtjev.',
+
   // Site keys
   'lang.switch.label': 'EN',
   'lang.switch.aria': 'Read in English',
@@ -312,6 +318,12 @@ const en: Record<UiKey, string> = {
   'companies.si': 'SLO',
   'companies.sources': 'Sources: public business registers (CompanyWall, Fininfo, Bizi.si), The Manifest and company websites. Updated {date}.',
   'companies.empty': 'No company matches the selection.',
+
+  'speakers.open.title': 'Open to giving a talk',
+  'speakers.open.p': 'People from the community who signed up as open to giving a talk. Organizers of meetups and other events can get in touch with them.',
+  'speakers.open.topics': 'Topics',
+  'speakers.open.signup': 'Sign up as a speaker →',
+  'speakers.open.consent': 'Only people who sign up themselves appear here, and we remove anyone on request.',
 
   'lang.switch.label': 'HR',
   'lang.switch.aria': 'Čitaj na hrvatskom',

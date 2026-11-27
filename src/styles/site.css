@@ -54,3 +54,6 @@
   .kd-companies td::before { content: attr(data-label); flex: 0 0 6rem; color: var(--text-muted); }
 }
 .kd-companies-form .g-btn { white-space: normal; max-width: 100%; }
+
+/* ── SPEAKERS OPEN TO TALKS ── */
+.kd-open-talks__topics { gap: 0.4rem; align-items: center; margin-top: var(--space-2); }

@@ -7,16 +7,46 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import AuthorBox from '../components/AuthorBox.astro';
 import SpeakerInvite from '../components/SpeakerInvite.astro';
-import { SECTIONS } from '../config';
-import { pick, getLocale } from '../i18n/index.ts';
+import MockBadge from '../components/MockBadge.astro';
+import { SECTIONS, SPEAKERS_FORM_URL } from '../config';
+import { t, pick, getLocale } from '../i18n/index.ts';
 const locale = getLocale(Astro);
 
 const speakers = (await safeCollection('speakers')).sort((a, b) => a.data.title.localeCompare(b.data.title));
+const open = speakers.filter((s) => s.data.openToTalks);
+const formIsMock = SPEAKERS_FORM_URL.includes('REPLACE-ME');
 const sec = SECTIONS.speakers;
 ---
 
 <BaseLayout title={pick(locale, sec.title)} description={pick(locale, sec.lead)}>
   <PageHero eyebrow={pick(locale, sec.eyebrow)} title={pick(locale, sec.title)} lead={pick(locale, sec.lead)} />
+  {open.length > 0 && (
+    <section class="g-section kd-open-talks">
+      <div class="g-container">
+        <div class="g-stack" style="max-width:52rem;gap:var(--space-3)">
+          <h2>{t(locale, 'speakers.open.title')}</h2>
+          <p>{t(locale, 'speakers.open.p')}</p>
+          {open.map((s) => (
+            <div class="kd-open-talks__item">
+              <AuthorBox entry={s} base="/speakers/" />
+              {s.data.topics.length > 0 && (
+                <p class="g-row kd-open-talks__topics">
+                  <span class="kd-muted">{t(locale, 'speakers.open.topics')}:</span>
+                  {s.data.topics.map((topic) => <span class="g-badge g-badge--soft" lang={s.data.lang !== locale ? s.data.lang : undefined}>{topic}</span>)}
+                </p>
+              )}
+            </div>
+          ))}
+          <p>
+            {formIsMock
+              ? <span class="g-btn g-btn--primary kd-btn-mock" aria-disabled="true">{t(locale, 'speakers.open.signup')} <MockBadge /></span>
+              : <a class="g-btn g-btn--primary" href={SPEAKERS_FORM_URL} rel="noopener" target="_blank">{t(locale, 'speakers.open.signup')}</a>}
+          </p>
+          <p class="kd-muted">{t(locale, 'speakers.open.consent')}</p>
+        </div>
+      </div>
+    </section>
+  )}
   <section class="g-bg-white g-section">
     <div class="g-container">
       <div class="g-stack" style="max-width:52rem;gap:var(--space-3)">
