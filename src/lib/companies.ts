@@ -8,6 +8,12 @@ export type CompanyCategory = (typeof COMPANY_CATEGORIES)[number];
 /** Date of the last update of src/data/companies.json, shown on the page. */
 export const COMPANIES_UPDATED = '2026-11-27';
 
+/** Search key: lower case without diacritics, so "cernic" finds "Černič".
+ *  public/scripts/companies-filter.js folds the query the same way. */
+export function searchKey(text: string): string {
+  return text.toLocaleLowerCase('hr').replace(/đ/g, 'd').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
 /** Nearest first; companies at the same distance by name, in Croatian order. */
 export function sortCompanies<T extends { data: { km: number; name: string } }>(list: T[]): T[] {
   return [...list].sort((a, b) => a.data.km - b.data.km || a.data.name.localeCompare(b.data.name, 'hr'));

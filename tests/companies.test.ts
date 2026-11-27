@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { sortCompanies, categoriesInUse } from '../src/lib/companies.ts';
+import { sortCompanies, categoriesInUse, searchKey } from '../src/lib/companies.ts';
 
 const row = (km: number, name: string) => ({ data: { km, name } });
 
@@ -12,4 +12,8 @@ test('companies sort by distance, then by name in Croatian order', () => {
 test('only categories that have a company are in use, in the fixed order', () => {
   const list = (['web', 'software', 'web'] as const).map((category) => ({ data: { category } }));
   assert.deepEqual(categoriesInUse(list), ['software', 'web']);
+});
+
+test('search keys ignore case and Croatian diacritics', () => {
+  assert.equal(searchKey('Rok ČERNIČ Đurđa Šiško Žižić'), 'rok cernic durda sisko zizic');
 });

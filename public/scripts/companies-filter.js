@@ -14,7 +14,8 @@
   bar.hidden = false;
 
   function apply() {
-    var q = search.value.trim().toLocaleLowerCase('hr');
+    /* Same folding as searchKey() in src/lib/companies.ts. */
+    var q = search.value.trim().toLocaleLowerCase('hr').replace(/đ/g, 'd').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     var shown = 0;
     rows.forEach(function (row) {
       var match = (cat === 'all' || row.getAttribute('data-cat') === cat)
