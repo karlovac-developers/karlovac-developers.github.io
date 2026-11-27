@@ -95,6 +95,7 @@ its entry files from both `src/pages/` and `src/pages/en/`:
 | `venues` | `venues/index.astro`, `venues/[slug].astro` |
 | `organizers` | `organizers/[...page].astro`, `organizers/[slug].astro` |
 | `jobs` | `jobs/index.astro` |
+| `companies` | `companies/index.astro` |
 | `events` | `events/[...page].astro`, `events/[slug].astro` |
 | `rss` | `rss.xml.js` (Croatian only, no `en/` twin) |
 | `calendar` | `events/calendar.ics.ts` (no `en/` twin) |

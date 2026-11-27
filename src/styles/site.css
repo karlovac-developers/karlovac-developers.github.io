@@ -27,3 +27,30 @@
 .kd-carousel__slide img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius-xl); display: block; }
 .kd-carousel__slide figcaption { margin-top: 0.4rem; font-size: var(--text-xs); color: var(--text-muted); display: flex; gap: 0.4rem; align-items: center; }
 .kd-carousel__toggle { position: absolute; top: var(--space-2); right: var(--space-2); }
+
+/* ── COMPANIES DIRECTORY ── */
+.kd-companies-bar { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: end; justify-content: space-between; margin: var(--space-4) 0 var(--space-2); }
+.kd-companies-bar[hidden], .kd-companies [hidden], .kd-companies-empty[hidden] { display: none; }
+.kd-companies-cats { gap: 0.5rem; }
+.kd-companies-controls { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.kd-companies-controls label { display: flex; flex-direction: column; gap: 0.25rem; font-size: var(--text-sm); color: var(--text-muted); }
+.kd-companies-controls select, .kd-companies-controls input { font: inherit; color: var(--text-body); padding: 0.35rem 0.6rem; border: var(--border-width) solid var(--border-subtle); border-radius: var(--radius-md); background: var(--surface-card); }
+.kd-companies-count, .kd-muted { color: var(--text-muted); font-size: var(--text-sm); }
+.kd-companies { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.kd-companies th { text-align: left; font-weight: var(--weight-medium); color: var(--text-muted); border-bottom: var(--border-width-thick) solid var(--border-subtle); padding: 0.5rem; }
+.kd-companies td { padding: 0.6rem 0.5rem; border-bottom: var(--border-width) solid var(--border-subtle); vertical-align: top; }
+.kd-companies tbody tr:hover { background: var(--gold-50); }
+.kd-companies .kd-num { text-align: right; font-variant-numeric: tabular-nums; }
+.kd-companies__badges { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-top: 0.25rem; }
+.kd-companies__inactive { opacity: 0.75; }
+.kd-companies__contact { display: flex; flex-direction: column; gap: 0.15rem; overflow-wrap: anywhere; }
+.kd-companies-sources { margin-top: var(--space-3); }
+@media (max-width: 760px) {
+  .kd-companies, .kd-companies tbody { display: block; }
+  .kd-companies thead { display: none; }
+  .kd-companies tr { display: block; border: var(--border-width) solid var(--border-subtle); border-radius: var(--radius-lg); padding: 0.5rem 0.75rem; margin-bottom: 0.75rem; }
+  .kd-companies td { display: flex; gap: 0.75rem; border: 0; padding: 0.2rem 0; }
+  .kd-companies td.kd-num { text-align: left; }
+  .kd-companies td::before { content: attr(data-label); flex: 0 0 6rem; color: var(--text-muted); }
+}
+.kd-companies-form .g-btn { white-space: normal; max-width: 100%; }

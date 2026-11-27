@@ -17,6 +17,7 @@ type Link = { label: Pair; href: string; feature?: Feature };
 export const FEATURES = {
   events: true,
   jobs: true,
+  companies: true,
   heroCarousel: true,
   blog: true,
   rss: true,
@@ -49,6 +50,11 @@ export const JOBS_PREVIEW_COUNT = 2;
 /* Still a placeholder: the "post a job" button renders as a labelled mock
    with no link until this points at a real form. */
 export const JOBS_FORM_URL = 'https://forms.gle/REPLACE-ME';
+
+/* ── Companies directory and open-to-talk speakers ── */
+/* Placeholders until the forms exist: the buttons render as labelled mocks. */
+export const COMPANIES_FORM_URL = 'https://forms.gle/REPLACE-ME';
+export const SPEAKERS_FORM_URL = 'https://forms.gle/REPLACE-ME';
 
 /* ── Hero carousel ── */
 export const HERO_INTERVAL_MS = 4000;
@@ -100,7 +106,15 @@ export const NAV: (Link & { children?: Link[] })[] = [
     ],
   },
   { label: { hr: 'Blog', en: 'Blog' }, href: '/blog/', feature: 'blog' },
-  { label: { hr: 'Poslovi', en: 'Jobs' }, href: '/jobs/', feature: 'jobs' },
+  {
+    label: { hr: 'Poslovi', en: 'Jobs' },
+    href: '/jobs/',
+    feature: 'jobs',
+    children: [
+      { label: { hr: 'Oglasi', en: 'Job wall' }, href: '/jobs/', feature: 'jobs' },
+      { label: { hr: 'Tvrtke u regiji', en: 'Companies nearby' }, href: '/companies/', feature: 'companies' },
+    ],
+  },
   {
     label: { hr: 'Uključi se', en: 'Get involved' },
     href: '/get-involved/',
@@ -162,6 +176,7 @@ export const FOOTER: {
         { label: { hr: 'Ugosti susret', en: 'Host a meetup' }, href: '/host-a-meetup/' },
         { label: { hr: 'Unconference', en: 'Unconference' }, href: '/unconference/' },
         { label: { hr: 'Poslovi', en: 'Jobs' }, href: '/jobs/', feature: 'jobs' },
+        { label: { hr: 'Tvrtke u regiji', en: 'Companies nearby' }, href: '/companies/', feature: 'companies' },
       ],
     },
     {
@@ -184,7 +199,7 @@ export const SUPPORT: null | {
 
 /* List-page headers. */
 type SectionHead = { eyebrow: Pair; title: Pair; lead: Pair };
-export const SECTIONS: Record<'blog' | 'events' | 'organizers' | 'speakers' | 'venues' | 'jobs', SectionHead> = {
+export const SECTIONS: Record<'blog' | 'events' | 'organizers' | 'speakers' | 'venues' | 'jobs' | 'companies', SectionHead> = {
   blog: {
     eyebrow: { hr: 'Blog', en: 'Blog' },
     title: { hr: 'Blog', en: 'Blog' },
@@ -225,6 +240,14 @@ export const SECTIONS: Record<'blog' | 'events' | 'organizers' | 'speakers' | 'v
     lead: {
       hr: 'Pozicije koje kruže zajednicom i ljudi otvoreni za nove prilike. Iza svakog oglasa stoji netko tko poznaje posao.',
       en: 'Roles going around the community, and people open to work. Every posting is vouched for by someone who knows the work.',
+    },
+  },
+  companies: {
+    eyebrow: { hr: 'IT scena · 40 km oko Karlovca', en: 'IT scene · 40 km around Karlovac' },
+    title: { hr: 'Tvrtke u regiji', en: 'Companies nearby' },
+    lead: {
+      hr: 'Tko u Karlovcu i okolici radi softver, infrastrukturu i web. Za programere koji traže posao i za tvrtke koje žele upoznati zajednicu.',
+      en: 'Who builds software, infrastructure and the web in and around Karlovac. For developers looking for work and for companies that want to meet the community.',
     },
   },
 };

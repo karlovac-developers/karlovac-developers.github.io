@@ -1,0 +1,114 @@
+---
+/** Companies directory. Rows come from src/data/companies.json (the
+ *  `companies` collection); lib/companies.ts sorts them and decides which
+ *  category filters show. The filter is public/scripts/companies-filter.js;
+ *  without JavaScript every company shows and the filter bar stays hidden.
+ *  Only public business data appears here (docs/designs/companies-directory.md). */
+import { safeCollection } from '../lib/collections';
+import { sortCompanies, categoriesInUse, COMPANIES_UPDATED, type CompanyCategory } from '../lib/companies.ts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Callout from '../components/Callout.astro';
+import MockBadge from '../components/MockBadge.astro';
+import { SECTIONS, COMPANIES_FORM_URL } from '../config';
+import { t, pick, formatDate, getLocale } from '../i18n/index.ts';
+const locale = getLocale(Astro);
+
+const companies = sortCompanies(await safeCollection('companies'));
+const categories = categoriesInUse(companies);
+const towns = [...new Set(companies.map((c) => c.data.town))].sort((a, b) => a.localeCompare(b, 'hr'));
+const formIsMock = COMPANIES_FORM_URL.includes('REPLACE-ME');
+const countText = (n: number) => (n === 1 ? t(locale, 'companies.count.one') : t(locale, 'companies.count.many', { n }));
+const updated = formatDate(new Date(`${COMPANIES_UPDATED}T12:00:00Z`), locale, { day: 'numeric', month: 'long', year: 'numeric' });
+const sec = SECTIONS.companies;
+---
+
+<BaseLayout title={pick(locale, sec.title)} description={pick(locale, sec.lead)}>
+  <PageHero eyebrow={pick(locale, sec.eyebrow)} title={pick(locale, sec.title)} lead={pick(locale, sec.lead)} />
+  <section class="g-bg-white g-section">
+    <div class="g-container">
+      <Callout title={t(locale, 'companies.how.title')}>
+        <p>{t(locale, 'companies.how.p')}</p>
+        <p class="kd-companies-form">
+          {formIsMock
+            ? <span class="g-btn g-btn--primary kd-btn-mock" aria-disabled="true">{t(locale, 'companies.form')} <MockBadge /></span>
+            : <a class="g-btn g-btn--primary" href={COMPANIES_FORM_URL} rel="noopener" target="_blank">{t(locale, 'companies.form')}</a>}
+        </p>
+      </Callout>
+
+      <div class="kd-companies-bar" data-companies-bar hidden>
+        <div class="g-row kd-companies-cats">
+          <button type="button" class="g-filter is-active" data-companies-cat="all" aria-pressed="true">{t(locale, 'companies.filter.all')}</button>
+          {categories.map((c) => (
+            <button type="button" class="g-filter" data-companies-cat={c} aria-pressed="false">{t(locale, `companies.cat.${c}`)}</button>
+          ))}
+        </div>
+        <div class="kd-companies-controls">
+          <label>{t(locale, 'companies.town')}
+            <select data-companies-town>
+              <option value="all">{t(locale, 'companies.town.all')}</option>
+              {towns.map((town) => <option value={town}>{town}</option>)}
+            </select>
+          </label>
+          <label>{t(locale, 'companies.search')}
+            <input type="search" data-companies-q placeholder={t(locale, 'companies.search.ph')} />
+          </label>
+        </div>
+      </div>
+      <p
+        class="kd-companies-count"
+        data-companies-count
+        data-count-one={t(locale, 'companies.count.one')}
+        data-count-many={t(locale, 'companies.count.many')}
+        aria-live="polite"
+      >{countText(companies.length)}</p>
+
+      <table class="kd-companies">
+        <thead>
+          <tr>
+            <th scope="col">{t(locale, 'companies.col.name')}</th>
+            <th scope="col">{t(locale, 'companies.col.what')}</th>
+            <th scope="col">{t(locale, 'companies.col.town')}</th>
+            <th scope="col" class="kd-num">{t(locale, 'companies.col.km')}</th>
+            <th scope="col" class="kd-num">{t(locale, 'companies.col.employees')}</th>
+            <th scope="col">{t(locale, 'companies.col.contact')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {companies.map(({ data: c }) => (
+            <tr
+              data-companies-row
+              data-cat={c.category}
+              data-town={c.town}
+              data-text={`${c.name} ${c.description.hr} ${c.description.en}`.toLocaleLowerCase('hr')}
+            >
+              <td data-label={t(locale, 'companies.col.name')}>
+                <strong>{c.name}</strong>
+                <span class="kd-companies__badges">
+                  <span class="g-badge g-badge--soft">{t(locale, `companies.cat.${c.category as CompanyCategory}`)}</span>
+                  {c.inactive && <span class="g-badge g-badge--soft kd-companies__inactive">{t(locale, 'companies.inactive')}</span>}
+                  {c.mock && <MockBadge />}
+                </span>
+              </td>
+              <td data-label={t(locale, 'companies.col.what')}>{pick(locale, c.description)}</td>
+              <td data-label={t(locale, 'companies.col.town')}>{c.town}{c.country === 'SI' && <span class="kd-muted"> ({t(locale, 'companies.si')})</span>}</td>
+              <td data-label={t(locale, 'companies.col.km')} class="kd-num">{c.km}</td>
+              <td data-label={t(locale, 'companies.col.employees')} class="kd-num">{c.employees ?? '—'}</td>
+              <td data-label={t(locale, 'companies.col.contact')}>
+                {c.website || c.email
+                  ? <span class="kd-companies__contact">
+                      {c.website && <a href={c.website} rel="noopener" target="_blank">{c.website.replace(/^https:\/\//, '').replace(/\/$/, '')}</a>}
+                      {c.email && <a href={`mailto:${c.email}`}>{c.email}</a>}
+                    </span>
+                  : <span class="kd-muted">—</span>}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="kd-companies-empty" data-companies-empty hidden>{t(locale, 'companies.empty')}</p>
+      <p class="kd-muted kd-companies-sources">{t(locale, 'companies.sources', { date: updated })}</p>
+    </div>
+  </section>
+  <script src="/scripts/companies-filter.js" is:inline defer></script>
+</BaseLayout>
