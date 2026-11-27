@@ -88,7 +88,7 @@ const byline = bylineNames.length > 1
 
       {(resolved.length > 0 || d.guestAuthors.length > 0) && (
         <>
-          <h2 style="font-size:var(--text-xl);margin:var(--space-5) 0 1rem">About the author{resolved.length + d.guestAuthors.length > 1 ? 's' : ''}</h2>
+          <h2 style="font-size:var(--text-xl);margin:var(--space-5) 0 1rem">{t(locale, resolved.length + d.guestAuthors.length > 1 ? 'post.aboutAuthors' : 'post.aboutAuthor')}</h2>
           <div class="g-stack" style="gap:var(--space-3)">
             {resolved.map((a) => <AuthorBox entry={a} base={`/${SECTIONS_MAP.authors}/`} />)}
             {d.guestAuthors.map((g) => <AuthorBox guest={g} />)}

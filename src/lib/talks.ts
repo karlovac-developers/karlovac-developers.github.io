@@ -20,6 +20,7 @@ export interface TalkRow extends Talk {
   eventTitle: string;
   date: Date;
   tags: string[];
+  mock?: boolean; // the parent event is a mock
 }
 
 /** True if an event has any recording (event-level or in a talk), for the
@@ -80,7 +81,7 @@ export function collectTalks(
   const rows: TalkRow[] = [];
   for (const e of [...events].sort((a, b) => +b.data.date - +a.data.date)) {
     for (const t of eventTalks(e.data, speakers, e.id)) {
-      rows.push({ ...t, eventId: e.id, eventTitle: e.data.title, date: e.data.date, tags: e.data.tags });
+      rows.push({ ...t, eventId: e.id, eventTitle: e.data.title, date: e.data.date, tags: e.data.tags, mock: e.data.mock });
     }
   }
   return rows;

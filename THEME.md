@@ -63,6 +63,9 @@ Changes that apply to every converted file are listed once:
 | `src/content.config.ts` | `lang` and `mock` on collections; `jobs`, `companies` and `heroPhotos` collections (`file()` loader); `openToTalks` and `topics` on speakers; `events` loader wrapped by `withMeetupEvents()` | Content model in the design |
 | `astro.config.mjs` | `site`, `trailingSlash: 'always'`, `i18n` block | Language routing |
 | `src/styles/tokens/fonts.css`, `src/styles/fonts/` | Quantico files and rules replaced by bundled Exo 2 (latin, latin-ext); README notes the source | Quantico has no Croatian letters (design decision 28) |
+| `src/views/Talks.astro`, `VenuesIndex.astro`, `components/OrganizerCard.astro`, `lib/talks.ts` | Mock label on mock talks (from the parent event), venues and organizers | Mock content must show the label in lists too |
+| `src/views/Post.astro` | "About the author(s)" via `post.aboutAuthor(s)` | Was English-only |
+| `src/pages/404.astro` | One Croatian `h1`, the English block an `h2` with `lang="en"`; content in the full-width `.g-container` | One h1 per page; aligned with the header |
 
 ## Tooling notes
 

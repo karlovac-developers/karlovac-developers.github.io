@@ -13,9 +13,10 @@ Kao i svugdje, pa i u svijetu medicine, gdje su informacije opsežne i kontekst 
 Na ovom predavanju prikazat će se kako se gradi **AI agent** koji pomaže korisnicima snalaziti se u velikim bazama video sadržaja i dokumenata pri **rješavanju stvarnih problema**.
 
 Kroz primjer **Video asistenta za zdravstvene djelatnike** vidjet ćemo kako moderni AI sustavi koriste Large Language modele (LLM), vektorsko pretraživanje i kontekstualnu analizu kako bi:
-\- razumjeli o kojem se sadržaju trenutno govori
-\- povezali informacije iz velikih baza podataka
-\- davali smislenije i preciznije odgovore
+
+- razumjeli o kojem se sadržaju trenutno govori
+- povezali informacije iz velikih baza podataka
+- davali smislenije i preciznije odgovore
 
 **Predavač:**
 **[Domagoj Gojanović Božić](https://www.linkedin.com/in/domagoj-gojanovi%C4%87-bo%C5%BEi%C4%87-30753819a/)**

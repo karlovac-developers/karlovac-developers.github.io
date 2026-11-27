@@ -9,6 +9,7 @@ import { SITE } from '../config';
 import { safeCollection } from '../lib/collections';
 import { collectTalks } from '../lib/talks';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import MockBadge from '../components/MockBadge.astro';
 import PageHero from '../components/PageHero.astro';
 import { t, pageHref, getLocale, formatDate } from '../i18n/index.ts';
 const locale = getLocale(Astro);
@@ -35,7 +36,7 @@ const fmt = (d: Date) => formatDate(d, locale, { month: 'short', day: 'numeric',
       <div class="g-stack" style="gap:var(--space-3)">
         {talks.map((talk) => (
           <div class="g-talk" data-tags={talk.tags.join(',')}>
-            <div class="g-talk__title">{talk.title}</div>
+            <div class="g-talk__title">{talk.title} {talk.mock && <MockBadge />}</div>
             {talk.speakerName && (
               <div class="g-talk__by"><i class="fa-solid fa-microphone-lines" aria-hidden="true"></i> {talk.speakerSlug ? <a href={pageHref(locale, `/speakers/${talk.speakerSlug}/`)}>{talk.speakerName}</a> : talk.speakerName}</div>
             )}

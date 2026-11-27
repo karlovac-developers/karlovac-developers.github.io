@@ -27,6 +27,23 @@ function unescapeText(s: string): string {
   return s.replace(/\\([\\;,nN])/g, (_, c: string) => (c === 'n' || c === 'N' ? '\n' : c));
 }
 
+/* Meetup keeps a list as consecutive lines starting with "-", "*" or "•" (often
+   with a word joiner, U+2060, around the space) and no blank line before the
+   first item. Markdown needs the blank line, or the list reads as one paragraph. */
+const BULLET = /^(?:[-*•]|\\-)[\s\u2060]+(?=\S)/;
+export function markdownLists(text: string): string {
+  const out: string[] = [];
+  let inList = false;
+  for (const raw of text.split('\n')) {
+    const item = BULLET.test(raw.trim());
+    const line = item ? '- ' + raw.trim().replace(BULLET, '') : raw;
+    if (item !== inList && raw.trim() !== '' && out.length && out[out.length - 1].trim() !== '') out.push('');
+    if (raw.trim() !== '' || item) inList = item;
+    out.push(line);
+  }
+  return out.join('\n');
+}
+
 /* 20261113T180000 -> { date: '2026-11-13', time: '18:00' }. The feed writes
    times with TZID=Europe/Zagreb, which is what the site shows. */
 function localTime(v: string): { date: string; time?: string } | undefined {
@@ -53,7 +70,7 @@ export function parseIcs(text: string, groupName = 'Karlovac Developers'): Meetu
       const end = cur.DTEND && localTime(cur.DTEND.value);
       if (id && start) {
         /* Meetup starts every description with the group's name on a line of its own. */
-        const description = unescapeText(cur.DESCRIPTION?.value ?? '').replace(new RegExp(`^${groupName}\\n`), '').trim();
+        const description = markdownLists(unescapeText(cur.DESCRIPTION?.value ?? '').replace(new RegExp(`^${groupName}\\n`), '').trim());
         events.push({
           meetupId: id,
           url,

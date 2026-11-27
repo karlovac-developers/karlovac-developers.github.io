@@ -19,11 +19,12 @@ Jeste li ikada zaželjeli pomoći nekome da vas nađe? Možda ste mu poslali map
 **OpenStreetMap (OSM)** je globalni projekt koji svima pruža slobodne geografske podatke – karte gradova, naselja i još mnogo toga. Zašto? Jer većina karata koje smatramo „slobodnima“ zapravo ima ograničenja koja sputavaju kreativnost i inovaciju.
 
 **Na našem predavanju otkrit ćeš:**
-•⁠ ⁠Što je OSM i zašto je važan
-•⁠ ⁠Kako koristiti OSM karte u praksi
-•⁠ ⁠⁠Kako prijaviti nelogičnosti na terenu
-•⁠ ⁠⁠Osnove i napredno mapiranje svijeta oko sebe
-•⁠ ⁠⁠Kako maksimalno iskoristiti OSM podatke
+
+- Što je OSM i zašto je važan
+- Kako koristiti OSM karte u praksi
+- Kako prijaviti nelogičnosti na terenu
+- Osnove i napredno mapiranje svijeta oko sebe
+- Kako maksimalno iskoristiti OSM podatke
 
 A to nije sve!
 
@@ -33,8 +34,8 @@ Ponesi mobitel i znatiželju i skoristi priliku postati dio globalne mape!
 
 **Okvirni raspored događaja**
 
-* 17:00 Ulaz
-* 17:30 Intro
-* 17:35 Predavanje - OpenStreetMap, **predavač** Hrvoje Bogner
-* 19:00 Šetnja
-* 20:00 Druženje uz piće
+- 17:00 Ulaz
+- 17:30 Intro
+- 17:35 Predavanje - OpenStreetMap, **predavač** Hrvoje Bogner
+- 19:00 Šetnja
+- 20:00 Druženje uz piće
