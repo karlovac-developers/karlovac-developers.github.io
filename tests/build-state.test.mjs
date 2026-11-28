@@ -17,7 +17,7 @@ test('the state changes when a day passes an event', () => {
   const after = buildState(root, new Date('2026-11-14T03:00:00Z'), ics);
   /* The 13 Nov meetup now also has an event file, so its day passing changes
      the upcoming list as well as the feed; either reason is a change. */
-  assert.notEqual(compare(after, before), null);
+  assert.match(compare(after, before) ?? '', /^(upcoming|meetup) changed$/);
   assert.equal(compare(before, before), null);
 });
 
