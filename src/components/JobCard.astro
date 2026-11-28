@@ -19,9 +19,8 @@ const external = d.link.startsWith('https://');
     <div class="g-row kd-job__badges">
       <span class={`g-badge g-badge--soft kd-job__kind kd-job__kind--${d.kind}`}>{t(locale, `jobs.kind.${d.kind}`)}</span>
       <span class="g-badge g-badge--soft">{t(locale, `jobs.type.${d.type}`)}</span>
-      {d.mock && <MockBadge />}
     </div>
-    <Heading class="g-card__title" lang={lang}>{d.role}</Heading>
+    <Heading class="g-card__title"><span lang={lang}>{d.role}</span>{d.mock && <MockBadge />}</Heading>
     <div class="g-meta-line">
       {d.company && <span lang={lang}><i class="fa-solid fa-building" aria-hidden="true"></i> {d.company}</span>}
       <span lang={lang}><i class="fa-solid fa-location-dot" aria-hidden="true"></i> {d.location}</span>

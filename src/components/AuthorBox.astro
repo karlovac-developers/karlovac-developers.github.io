@@ -18,8 +18,11 @@ interface Props {
   guest?: Guest;
   /** Profile URL prefix; speakers pass '/speakers/'. */
   base?: string;
+  /** On the person's own page: the page heading already shows the name and
+   *  role, so the box shows only photo, bio and links. */
+  self?: boolean;
 }
-const { entry, guest, base = '/authors/' } = Astro.props;
+const { entry, guest, base = '/authors/', self = false } = Astro.props;
 const d = entry?.data;
 const bio = d ? ((d as any).bio ?? (d as any).description) : undefined;
 /* Link to the profile page only when that profile type is switched on. */
@@ -32,11 +35,11 @@ const lang = d && (d as any).lang !== locale ? (d as any).lang : undefined;
     <>
       {d.photo && <img class="g-persona__img" src={pageHref(locale, d.photo)} alt={entry.data.title} loading="lazy" decoding="async" />}
       <div>
-        <div class="g-persona__name">
+        {!self && <div class="g-persona__name">
           {linked ? <a href={pageHref(locale, `${base}${entry.id}/`)} style="color:inherit">{d.title}</a> : d.title}
           {(d as any).mock && <MockBadge />}
-        </div>
-        {d.role && <div class="g-persona__role" lang={lang}>{d.role}</div>}
+        </div>}
+        {!self && d.role && <div class="g-persona__role" lang={lang}>{d.role}</div>}
         {bio && <p class="g-persona__bio" lang={lang}>{bio}</p>}
         <div class="g-persona__socials">
           {(d as any).website && <a href={pageHref(locale, (d as any).website)} aria-label={t(locale, 'website')} rel="noopener" target="_blank"><i class="fa-solid fa-globe" aria-hidden="true"></i></a>}

@@ -209,15 +209,13 @@ export const SUPPORT: null | {
 } = null;
 
 /* List-page headers. */
-type SectionHead = { eyebrow: Pair; title: Pair; lead: Pair };
+type SectionHead = { title: Pair; lead: Pair };
 export const SECTIONS: Record<'blog' | 'events' | 'organizers' | 'speakers' | 'venues' | 'jobs' | 'companies' | 'presentations', SectionHead> = {
   blog: {
-    eyebrow: { hr: 'Blog', en: 'Blog' },
     title: { hr: 'Blog', en: 'Blog' },
     lead: { hr: 'Osvrti i novosti iz zajednice.', en: 'Recaps and news from the community.' },
   },
   events: {
-    eyebrow: { hr: 'Događanja', en: 'Events' },
     title: { hr: 'Događanja', en: 'Events' },
     lead: {
       hr: 'Nadolazeći susreti. Sva događanja su besplatna i novi ljudi su uvijek dobrodošli.',
@@ -225,7 +223,6 @@ export const SECTIONS: Record<'blog' | 'events' | 'organizers' | 'speakers' | 'v
     },
   },
   organizers: {
-    eyebrow: { hr: 'Tim', en: 'The team' },
     title: { hr: 'Organizatori', en: 'Organizers' },
     lead: {
       hr: 'Zajednicu vode volonteri. Želiš pomoći? Javi se.',
@@ -233,7 +230,6 @@ export const SECTIONS: Record<'blog' | 'events' | 'organizers' | 'speakers' | 'v
     },
   },
   speakers: {
-    eyebrow: { hr: 'Predavači', en: 'Speakers' },
     title: { hr: 'Predavači', en: 'Speakers' },
     lead: {
       hr: 'Svi koji su uzeli mikrofon na nekom od naših susreta.',
@@ -241,12 +237,10 @@ export const SECTIONS: Record<'blog' | 'events' | 'organizers' | 'speakers' | 'v
     },
   },
   venues: {
-    eyebrow: { hr: 'Mjesta', en: 'Venues' },
     title: { hr: 'Mjesta', en: 'Venues' },
     lead: { hr: 'Prostori koji nas ugošćuju.', en: 'The rooms that host us.' },
   },
   jobs: {
-    eyebrow: { hr: 'Poslovi', en: 'Jobs' },
     title: { hr: 'Poslovi', en: 'Jobs' },
     lead: {
       hr: 'Pozicije koje kruže zajednicom i ljudi otvoreni za nove prilike. Iza svakog oglasa stoji netko tko poznaje posao.',
@@ -254,7 +248,6 @@ export const SECTIONS: Record<'blog' | 'events' | 'organizers' | 'speakers' | 'v
     },
   },
   presentations: {
-    eyebrow: { hr: 'Prezentacije', en: 'Presentations' },
     title: { hr: 'Prezentacije', en: 'Presentations' },
     lead: {
       hr: 'Slajdovi s naših susreta, najnovije prvo.',
@@ -262,7 +255,6 @@ export const SECTIONS: Record<'blog' | 'events' | 'organizers' | 'speakers' | 'v
     },
   },
   companies: {
-    eyebrow: { hr: 'IT scena · 40 km oko Karlovca', en: 'IT scene · 40 km around Karlovac' },
     title: { hr: 'Tvrtke u regiji', en: 'Companies nearby' },
     lead: {
       hr: 'Tko u Karlovcu i okolici radi softver, infrastrukturu i web. Za programere koji traže posao i za tvrtke koje žele upoznati zajednicu.',
@@ -274,13 +266,13 @@ export const SECTIONS: Record<'blog' | 'events' | 'organizers' | 'speakers' | 'v
 type Cta = { label: Pair; url: string; icon?: string; variant?: string };
 
 export const HOME: {
-  hero: { eyebrow?: Pair; title: Pair; lead: Pair; ctas: Cta[] };
+  hero: { title: Pair; lead: Pair; ctas: Cta[] };
   stats: { value: string | Pair; label: Pair; mock?: boolean }[];
-  featuresHead: { eyebrow?: Pair; title: Pair; lead?: Pair };
+  featuresHead: { title: Pair; lead?: Pair };
   features: { icon: string; title: Pair; body: Pair }[];
-  testimonialsHead: { eyebrow?: Pair; title: Pair; lead?: Pair };
+  testimonialsHead: { title: Pair; lead?: Pair };
   testimonials: { quote: Pair; name: string; role: Pair; photo?: string; mock?: boolean }[];
-  getInvolved: { eyebrow?: Pair; title: Pair; lead: Pair; ctas: Cta[] };
+  getInvolved: { title: Pair; lead: Pair; ctas: Cta[] };
 } = {
   hero: {
     title: { hr: 'Karlovac Developers', en: 'Karlovac Developers' },

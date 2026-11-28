@@ -21,7 +21,7 @@ const fmt = (d: Date) => formatDate(d, locale, { month: 'short', day: 'numeric',
 ---
 
 <BaseLayout title={t(locale, 'talks')} description={t(locale, 'talksLead')}>
-  <PageHero eyebrow={t(locale, 'talks')} title={t(locale, 'talks')} lead={t(locale, 'talksLead')} />
+  <PageHero title={t(locale, 'talks')} lead={t(locale, 'talksLead')} />
   <section class="g-bg-white g-section">
     <div class="g-container">
       <div class="g-row" data-filterbar style="margin-bottom:var(--space-5)">

@@ -33,7 +33,6 @@ const groupByYear = (events: EventEntry[]) => {
 
 <BaseLayout title={t(locale, 'events.title')} description={pick(locale, SECTIONS.events.lead)}>
   <PageHero
-    eyebrow={pick(locale, SECTIONS.events.eyebrow)}
     title={pick(locale, SECTIONS.events.title)}
     lead={pick(locale, SECTIONS.events.lead)}
   />
@@ -52,7 +51,7 @@ const groupByYear = (events: EventEntry[]) => {
             {group.events.map((e) => <EventRow event={e} />)}
           </>
         ))}
-        {upcoming.length === 0 && <EventsEmpty />}
+        {upcoming.length === 0 && <EventsEmpty calendar={false} />}
       </div>
     </div>
   </section>

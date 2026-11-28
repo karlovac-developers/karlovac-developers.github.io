@@ -19,11 +19,11 @@ const events = (await safeCollection('events'))
 ---
 
 <BaseLayout langRule={{ entryLang: entry.data.lang }} title={entry.data.title} description={entry.data.bio}>
-  <PageHero lang={entryLang} mock={entry.data.mock} eyebrow={t(locale, 'eyebrowSpeaker')} backHref="/speakers/" backLabel={t(locale, 'allSpeakers')} title={entry.data.title} />
+  <PageHero lang={entryLang} mock={entry.data.mock} backHref="/speakers/" backLabel={t(locale, 'allSpeakers')} title={entry.data.title} lead={entry.data.role} />
   <section class="g-bg-white g-section">
     <div class="g-container">
       <div class="g-article" style="margin-bottom:var(--space-5)">
-        <AuthorBox entry={entry} base="/speakers/" />
+        <AuthorBox entry={entry} base="/speakers/" self />
         <div class="g-prose" style="margin-top:var(--space-4)" lang={entryLang} data-entry-lang={entryLang}><Content /></div>
       </div>
       {events.length > 0 && (

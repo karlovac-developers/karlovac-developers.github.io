@@ -5,7 +5,7 @@
  *  without JavaScript every company shows and the filter bar stays hidden.
  *  Only public business data appears here (docs/designs/companies-directory.md). */
 import { safeCollection } from '../lib/collections';
-import { sortCompanies, categoriesInUse, hasContact, searchKey, COMPANIES_UPDATED, type CompanyCategory } from '../lib/companies.ts';
+import { sortCompanies, categoriesInUse, hasContact, searchText, COMPANIES_UPDATED, type CompanyCategory } from '../lib/companies.ts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import MockBadge from '../components/MockBadge.astro';
@@ -79,7 +79,7 @@ const sec = SECTIONS.companies;
                 data-cat={c.category}
                 data-town={c.town}
                 data-contact={contact ? 'yes' : 'no'}
-                data-text={searchKey(`${c.name} ${c.description.hr} ${c.description.en}`)}
+                data-text={searchText(c)}
               >
                 <td class="kd-companies__name">
                   <strong>{c.name}</strong>

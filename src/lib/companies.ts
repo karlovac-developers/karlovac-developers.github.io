@@ -14,6 +14,10 @@ export function searchKey(text: string): string {
   return text.toLocaleLowerCase('hr').replace(/đ/g, 'd').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 }
 
+/** What the directory's search box matches against: name, town and both descriptions. */
+export function searchText(c: { name: string; town: string; description: { hr: string; en: string } }): string {
+  return searchKey(`${c.name} ${c.town} ${c.description.hr} ${c.description.en}`);
+}
 type Sortable = { data: { km: number; name: string; website?: string; email?: string } };
 
 /** True when the company published a website or an email. */

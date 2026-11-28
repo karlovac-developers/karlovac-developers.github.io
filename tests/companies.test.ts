@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { sortCompanies, categoriesInUse, searchKey } from '../src/lib/companies.ts';
+import { sortCompanies, categoriesInUse, searchKey, searchText } from '../src/lib/companies.ts';
 
 const row = (km: number, name: string) => ({ data: { km, name } });
 
@@ -26,4 +26,9 @@ test('at the same distance, companies with a website or email come first', () =>
     { data: { km: 6, name: 'D', website: 'https://d.hr', email: undefined } },
   ];
   assert.deepEqual(sortCompanies(list).map((c) => c.data.name), ['B', 'C', 'A', 'D']);
+});
+
+test('searchText covers name, town and both descriptions, folded', () => {
+  const text = searchText({ name: 'Open IT', town: 'Duga Resa', description: { hr: 'Računalni sustavi', en: 'Computer systems' } });
+  for (const q of ['open it', 'duga resa', 'racunalni', 'computer']) assert.ok(text.includes(q), q);
 });

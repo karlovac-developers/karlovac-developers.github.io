@@ -17,7 +17,6 @@ const { current, total, posts, tags } = Astro.props;
 
 <BaseLayout title={pick(locale, SECTIONS.blog.title)} description={pick(locale, SECTIONS.blog.lead)}>
   <PageHero
-    eyebrow={pick(locale, SECTIONS.blog.eyebrow)}
     title={pick(locale, SECTIONS.blog.title)}
     lead={pick(locale, SECTIONS.blog.lead)}
   />

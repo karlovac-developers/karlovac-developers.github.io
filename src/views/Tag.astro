@@ -18,7 +18,7 @@ const { label, current, total, count, posts } = Astro.props;
 ---
 
 <BaseLayout title={`#${label}`} noindex={(SITE as Record<string, any>).seo?.noindexTaxonomies ?? false}>
-  <PageHero eyebrow={t(locale, 'eyebrowTag')} title={`#${label}`} lead={t(locale, 'taggedCount').replace('{n}', String(count)).replace('{tag}', label)} />
+  <PageHero title={`#${label}`} lead={t(locale, 'taggedCount').replace('{n}', String(count)).replace('{tag}', label)} />
   <section class="g-bg-white g-section">
     <div class="g-container">
       <div class="g-grid-3">

@@ -163,7 +163,6 @@ const docs = defineCollection({
   schema: z.object({
     mock,
     title: z.string(),
-    eyebrow: z.string().optional(),
     lead: z.string().optional(),
     weight: z.number().default(100), // sidebar order, matching Hugo's weight
   }),
@@ -175,7 +174,6 @@ const pages = defineCollection({
   schema: z.object({
     mock,
     title: z.string(),
-    eyebrow: z.string().optional(),
     lead: z.string().optional(),
     // Short label used by a child page's back link (Hugo parity: shortTitle).
     shortTitle: z.string().optional(),

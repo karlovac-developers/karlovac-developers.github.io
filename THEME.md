@@ -64,7 +64,10 @@ Changes that apply to every converted file are listed once:
 | `src/content.config.ts` | `lang` and `mock` on collections; `jobs`, `companies` and `heroPhotos` collections (`file()` loader); `openToTalks` and `topics` on speakers; `events` loader wrapped by `withMeetupEvents()` | Content model in the design |
 | `astro.config.mjs` | `site`, `trailingSlash: 'always'`, `i18n` block | Language routing |
 | `src/styles/tokens/fonts.css`, `src/styles/fonts/` | Quantico files and rules replaced by bundled Exo 2 (latin, latin-ext); README notes the source | Quantico has no Croatian letters (design decision 28) |
-| `src/components/PageHero.astro` (again) | `eyebrow` prop still accepted but no longer rendered | Kickers above headings are dropped site-wide |
+| `src/components/PageHero.astro` (again) | `eyebrow` prop removed, with its callers, the `SECTIONS` eyebrows, the `eyebrow*` dictionary keys, the pages/docs `eyebrow` front-matter field and `.g-eyebrow` in `src/styles/base.css` | Kickers above headings are dropped site-wide |
+| `src/components/AuthorBox.astro` (again) | `self` prop hides the name and role | On a person's own page the heading already shows them |
+| `src/components/EventsEmpty.astro` (again) | `calendar={false}` leaves out the calendar buttons | The events list already shows them above |
+| `src/components/JobCard.astro` (again) | Mock label moved from the badge row to after the title | It wrapped the badge row onto two lines and made cards uneven |
 | `src/components/PostCard.astro`, `JobCard.astro` | Optional `level` prop (`h2` or `h3`) for the title | Lists directly under the page `h1` skipped a heading level |
 | `src/components/Footer.astro` | Credit text from `footer.credit` | English-only in both locales |
 | `src/components/SpeakerInvite.astro` | Extra class `kd-invite` | Styled apart from a speaker card in `site.css` |

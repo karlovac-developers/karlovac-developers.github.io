@@ -21,7 +21,7 @@ const sec = SECTIONS.speakers;
 ---
 
 <BaseLayout title={pick(locale, sec.title)} description={pick(locale, sec.lead)}>
-  <PageHero eyebrow={pick(locale, sec.eyebrow)} title={pick(locale, sec.title)} lead={pick(locale, sec.lead)} />
+  <PageHero title={pick(locale, sec.title)} lead={pick(locale, sec.lead)} />
   {open.length > 0 && (
     <section class="g-section kd-open-talks">
       <div class="g-container">

@@ -24,7 +24,7 @@ const allDocs = (await safeCollection('docs')).filter((e) => e.id.startsWith(`${
 ---
 
 <BaseLayout title={d.title} description={d.lead}>
-  <PageHero eyebrow={d.eyebrow} title={d.title} lead={d.lead} />
+  <PageHero title={d.title} lead={d.lead} />
   {d.mock && (
     <div class="g-container kd-mock-page">
       <Callout tone="warn" title={t(locale, 'mock.page.title')}>{t(locale, 'mock.page.body')}</Callout>

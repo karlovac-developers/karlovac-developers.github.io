@@ -19,11 +19,11 @@ const posts = (await safeCollection('blog'))
 ---
 
 <BaseLayout langRule={{ entryLang: entry.data.lang }} title={entry.data.title} description={entry.data.bio}>
-  <PageHero lang={entryLang} mock={entry.data.mock} eyebrow={t(locale, 'eyebrowAuthor')} title={entry.data.title} />
+  <PageHero lang={entryLang} mock={entry.data.mock} title={entry.data.title} lead={entry.data.role} />
   <section class="g-bg-white g-section">
     <div class="g-container">
       <div class="g-article" style="margin-bottom:var(--space-5)">
-        <AuthorBox entry={entry} />
+        <AuthorBox entry={entry} self />
         <div class="g-prose" style="margin-top:var(--space-4)" lang={entryLang} data-entry-lang={entryLang}><Content /></div>
       </div>
       {posts.length > 0 && (

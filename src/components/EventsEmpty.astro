@@ -7,6 +7,8 @@ import { MEETUP_UPCOMING_URL } from '../config';
 import CalendarSubscribe from './CalendarSubscribe.astro';
 import { t, getLocale } from '../i18n/index.ts';
 const locale = getLocale(Astro);
+/** false where the page already shows the calendar buttons (events list). */
+const { calendar = true } = Astro.props as { calendar?: boolean };
 
 ---
 <div class="g-empty">
@@ -16,6 +18,6 @@ const locale = getLocale(Astro);
     <a class="g-btn g-btn--primary" href={MEETUP_UPCOMING_URL} rel="noopener" target="_blank">
       <i class="fa-brands fa-meetup" aria-hidden="true"></i> {t(locale, 'rsvpExternal')}
     </a>
-    <CalendarSubscribe />
+    {calendar && <CalendarSubscribe />}
   </div>
 </div>

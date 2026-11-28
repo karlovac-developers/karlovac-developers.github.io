@@ -127,3 +127,18 @@ a:has(> .fa-arrow-left) { min-height: 1.75rem; }
 .kd-mock { margin-inline-start: 0.5em; }
 .g-persona__name .kd-mock, .g-org__name .kd-mock { margin-inline-start: 0.6em; }
 .kd-btn-mock .kd-mock { margin-inline-start: 0.2em; background: transparent; color: inherit; }
+
+/* ── HOME GRIDS sized to their cards: --kd-n is set per grid in Home.astro ── */
+.kd-fit { grid-template-columns: repeat(var(--kd-n, 3), minmax(0, 1fr)); }
+@media (max-width: 920px) { .kd-fit { grid-template-columns: 1fr; } }
+
+/* ── JOB CARDS: "recommended by" and the button sit on the bottom edge in every card of a row ── */
+.kd-job .kd-job__vouched { margin-top: auto; }
+.kd-job .g-card__title { text-wrap: balance; }
+
+/* ── PULL QUOTE: an opening quote mark instead of a bar down one side ── */
+.g-pullquote { padding-left: 0; border-left: 0; }
+.g-pullquote blockquote::before {
+  content: "\201C"; display: block; font-family: var(--font-display); font-size: 2.5rem; line-height: 1;
+  color: var(--color-primary); font-style: normal;
+}
