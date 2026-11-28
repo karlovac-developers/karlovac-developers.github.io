@@ -10,7 +10,7 @@ import EventsEmpty from '../components/EventsEmpty.astro';
 import HeroCarousel from '../components/HeroCarousel.astro';
 import JobCard from '../components/JobCard.astro';
 import MockBadge from '../components/MockBadge.astro';
-import { HOME, SITE, SECTIONS_MAP, SOCIAL, FEATURES, JOBS_PREVIEW_COUNT, MEETUP_PAST_EVENTS_NOT_ON_SITE } from '../config';
+import { HOME, SITE, SECTIONS_MAP, SOCIAL, FEATURES, JOBS_PREVIEW_COUNT, MEETUP_PAST_EVENTS_NOT_ON_SITE, WHATSAPP_URL } from '../config';
 import { buildOrgLd, jsonld } from '../lib/jsonld';
 import { absoluteUrl } from '../lib/url';
 import { t, pick, pageHref, formatDate, getLocale, type Pair } from '../i18n/index.ts';
@@ -46,7 +46,7 @@ const orgLd = jsonld(buildOrgLd({
   url: absoluteUrl(pageHref(locale, '/'), Astro.site ?? Astro.url),
   logo: SITE.logo ? absoluteUrl(SITE.logo, Astro.site ?? Astro.url) : undefined,
   description: pick(locale, SITE.description),
-  sameAs: SOCIAL.filter((s) => /^https?:/.test(s.url)).map((s) => s.url),
+  sameAs: SOCIAL.filter((s) => /^https?:/.test(s.url) && s.url !== WHATSAPP_URL).map((s) => s.url),
 }));
 const external = (url: string) => /^https?:/.test(url);
 const extAttrs = (url: string) => (external(url) ? { rel: 'noopener', target: '_blank' } : {});

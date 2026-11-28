@@ -159,6 +159,7 @@ export const CTA = {
 
 export const SOCIAL: { label: string; icon: string; url: string; feature?: Feature }[] = [
   { label: 'Meetup', icon: 'fa-brands fa-meetup', url: MEETUP_URL },
+  { label: 'WhatsApp', icon: 'fa-brands fa-whatsapp', url: WHATSAPP_URL },
   { label: 'GitHub', icon: 'fa-brands fa-github', url: 'https://github.com/karlovac-developers' },
   { label: 'RSS', icon: 'fa-solid fa-rss', url: '/rss.xml', feature: 'rss' },
 ];
