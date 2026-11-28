@@ -8,3 +8,4 @@ __pycache__/
 docs/gergely_transcript.txt
 docs/presentation/
 /*.csv
+/.taste-skill/

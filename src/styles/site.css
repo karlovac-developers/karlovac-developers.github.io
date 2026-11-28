@@ -143,3 +143,23 @@ a:has(> .fa-arrow-left) { min-height: 1.75rem; }
   color: var(--color-primary); font-style: normal;
 }
 .g-pullquote figcaption::before { content: none; }
+
+/* ── KEYBOARD FOCUS: a clear ring on every control (the theme's soft glow read at 1.8:1) ── */
+:focus-visible { outline: 2px solid var(--gold-700); outline-offset: 2px; box-shadow: none; }
+.g-footer :focus-visible, .g-bg-ink :focus-visible { outline-color: var(--gold-200); }
+
+/* ── BODY TEXT in cards and bios: ink, not grey (grey stays for dates and labels) ── */
+.g-card__text, .g-org__bio, .g-persona__bio { color: var(--ink-600); }
+
+/* ── PHONE TAP TARGETS: 44px for every link and control outside running text ── */
+@media (max-width: 920px) {
+  .g-navlinks a, .g-nav__toggle, .g-footer__col a, .g-social, .g-filter, .g-btn,
+  a:has(> .fa-arrow-left), .kd-companies-clear, .g-pager a {
+    min-height: 44px; display: inline-flex; align-items: center;
+  }
+  .g-social, .g-nav__toggle { min-width: 44px; justify-content: center; }
+  .g-btn { justify-content: center; }
+  .g-navlinks a { display: flex; }   /* the whole menu row is the target */
+  .g-nav__cta { display: none; }     /* the theme hides it here; keep it hidden */
+  a.g-tag { min-height: 44px; display: inline-flex; align-items: center; }
+}

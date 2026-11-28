@@ -278,8 +278,8 @@ export const HOME: {
     title: { hr: 'Karlovac Developers', en: 'Karlovac Developers' },
     lead: { hr: 'Karlovački meetup za programere', en: "Karlovac's developer meetup group" },
     ctas: [
-      { label: { hr: '🎉 Pridruži se Meetupu', en: '🎉 Join the Meetup' }, url: MEETUP_URL, variant: 'primary' },
-      { label: { hr: '📅 Sljedeći događaj', en: '📅 Next Event' }, url: MEETUP_UPCOMING_URL, variant: 'outline' },
+      { label: { hr: 'Pridruži se Meetupu', en: 'Join the Meetup' }, url: MEETUP_URL, icon: 'fa-brands fa-meetup', variant: 'primary' },
+      { label: { hr: 'Sljedeći događaj', en: 'Next event' }, url: MEETUP_UPCOMING_URL, icon: 'fa-solid fa-calendar-day', variant: 'outline' },
     ],
   },
   /* @pastEventCount resolves at build time to the number of real past
