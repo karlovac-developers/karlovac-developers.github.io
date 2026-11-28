@@ -55,7 +55,8 @@ Changes that apply to every converted file are listed once:
 | `src/components/PageHero.astro` | Optional `lang` and `mock` props | Entry titles in the other language; mock pages |
 | `src/components/PostCard.astro` | Mock label, `lang` on entry text, tag links behind the tags flag | As above |
 | `src/components/Pagination.astro` | Local helper renamed `pageUrl` | Clashed with the imported `pageHref` |
-| `src/components/Checklist.astro`, `Notice.astro`, `OrganizerCard.astro`, `Photo.astro` | Translation conversion only | — |
+| `src/components/Checklist.astro`, `OrganizerCard.astro`, `Photo.astro` | Translation conversion only | — |
+| `src/components/Notice.astro` | Translation conversion; `SITE.notice.text` may be a `{ hr, en }` pair | A bilingual "site under development" banner |
 | `src/components/DemoBar.astro`, `PreviewBar.astro` | Removed | Render only on the theme's demo and preview builds |
 | `src/pages/events/[slug].astro` → `views/Event` (Meetup) | "Event on Meetup" link when `meetupUrl` is set; venue links to Meetup for synced events | Synced events have no venue |
 | `src/components/HeroCarousel.astro` | Caption links to the photo's source; "illustrative photo" only on mocks | Photos are the group's own Meetup photos |

@@ -1,14 +1,15 @@
 ---
-/** Site-wide notice banner (§5). Reads optional SITE.notice = { text, url? }.
+/** Site-wide notice banner (§5). Reads optional SITE.notice = { text, url? },
+ *  where text is a string or a { hr, en } pair.
  *  Static, not dismissible, no JS. Rendered by BaseLayout above the header.
  *  Text is inline-markdown rendered (parity with Hugo's notice.html). */
 import { SITE } from '../config';
 import { inlineMarkdown } from '../lib/inline-md';
-import { t, pageHref, getLocale } from '../i18n/index.ts';
+import { t, pick, pageHref, getLocale } from '../i18n/index.ts';
 const locale = getLocale(Astro);
 
 const notice = (SITE as Record<string, any>).notice;
-const text: string | undefined = notice?.text;
+const text: string | undefined = typeof notice?.text === 'object' ? pick(locale, notice.text) : notice?.text;
 const html = text ? inlineMarkdown(text) : '';
 ---
 {text && (

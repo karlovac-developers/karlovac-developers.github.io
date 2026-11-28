@@ -39,6 +39,8 @@ export type Feature = keyof typeof FEATURES;
 export const MEETUP_URL = 'https://www.meetup.com/karlovac-developers-meetup/';
 export const MEETUP_UPCOMING_URL = 'https://www.meetup.com/karlovac-developers-meetup/events/?type=upcoming';
 /* Public iCalendar feed of upcoming events, read at build time (src/lib/meetup-loader.ts). */
+/* The group's WhatsApp chat (invite link). */
+export const WHATSAPP_URL = 'https://chat.whatsapp.com/EBJ0QDB0RVb8fuLiCdei9p';
 export const MEETUP_ICAL_URL = 'https://www.meetup.com/karlovac-developers-meetup/events/ical/';
 /* Past events on Meetup that have no file in src/content/events/ (49 past
    events on Meetup on 2026-11-05, 10 of them imported). Added to the
@@ -69,6 +71,8 @@ export const SITE: {
   logo?: string;
   favicon: string;
   ogImage?: string;
+  /** Site-wide banner above the header (Notice.astro); inline markdown. */
+  notice?: { text: Pair; url?: string };
 } = {
   title: { hr: 'Karlovac Developers', en: 'Karlovac Developers' },
   tagline: { hr: 'Karlovački meetup za programere', en: "Karlovac's developer meetup group" },
@@ -79,6 +83,12 @@ export const SITE: {
   brandName: 'Karlovac',
   brandSub: 'Developers',
   favicon: '/favicon.svg',
+  notice: {
+    text: {
+      hr: `**Stranica je u izradi.** Puno toga isprobavamo i sadržaj će se još jako mijenjati. Ako trebate nešto, javite nam se na [Meetupu](${MEETUP_URL}) ili u [WhatsApp grupi](${WHATSAPP_URL}).`,
+      en: `**This site is under heavy development.** We are experimenting and the content will change a lot. If you need anything, reach us on [Meetup](${MEETUP_URL}) or in the [WhatsApp group](${WHATSAPP_URL}).`,
+    },
+  },
 };
 
 /* List pagination size. */
