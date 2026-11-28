@@ -24,6 +24,7 @@ export const FEATURES = {
   tags: true,
   authors: true,
   talks: true,
+  presentations: true,
   speakers: true,
   venues: true,
   organizers: true,
@@ -103,6 +104,7 @@ export const NAV: (Link & { children?: Link[] })[] = [
     children: [
       { label: { hr: 'Događanja', en: 'Events' }, href: '/events/', feature: 'events' },
       { label: { hr: 'Predavanja', en: 'Talks' }, href: '/talks/', feature: 'talks' },
+      { label: { hr: 'Prezentacije', en: 'Slides' }, href: '/presentations/', feature: 'presentations' },
     ],
   },
   { label: { hr: 'Blog', en: 'Blog' }, href: '/blog/', feature: 'blog' },
@@ -137,8 +139,6 @@ export const NAV: (Link & { children?: Link[] })[] = [
     ],
   },
   { label: { hr: 'Priručnik', en: 'Handbook' }, href: '/handbook/', feature: 'docs' },
-  /* Temporary: tonight's intro deck (13 Nov 2026). Remove after the meetup. */
-  { label: { hr: 'AImo slajdovi', en: 'AImo slides' }, href: '/slides/aimo-pricat-o-ai.html' },
 ];
 
 export const CTA = {
@@ -199,7 +199,7 @@ export const SUPPORT: null | {
 
 /* List-page headers. */
 type SectionHead = { eyebrow: Pair; title: Pair; lead: Pair };
-export const SECTIONS: Record<'blog' | 'events' | 'organizers' | 'speakers' | 'venues' | 'jobs' | 'companies', SectionHead> = {
+export const SECTIONS: Record<'blog' | 'events' | 'organizers' | 'speakers' | 'venues' | 'jobs' | 'companies' | 'presentations', SectionHead> = {
   blog: {
     eyebrow: { hr: 'Blog', en: 'Blog' },
     title: { hr: 'Blog', en: 'Blog' },
@@ -240,6 +240,14 @@ export const SECTIONS: Record<'blog' | 'events' | 'organizers' | 'speakers' | 'v
     lead: {
       hr: 'Pozicije koje kruže zajednicom i ljudi otvoreni za nove prilike. Iza svakog oglasa stoji netko tko poznaje posao.',
       en: 'Roles going around the community, and people open to work. Every posting is vouched for by someone who knows the work.',
+    },
+  },
+  presentations: {
+    eyebrow: { hr: 'Prezentacije', en: 'Presentations' },
+    title: { hr: 'Prezentacije', en: 'Presentations' },
+    lead: {
+      hr: 'Slajdovi s naših susreta, najnovije prvo.',
+      en: 'Slides from our meetups, newest first.',
     },
   },
   companies: {

@@ -1,0 +1,51 @@
+---
+/** Presentations: every talk that has slides, newest first. Rows come from
+ *  collectTalks (the same source as /talks/), so the two pages cannot
+ *  disagree. Local decks (/slides/*.html) open in the same tab. */
+import { safeCollection } from '../lib/collections';
+import { collectTalks } from '../lib/talks';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MockBadge from '../components/MockBadge.astro';
+import PageHero from '../components/PageHero.astro';
+import { SECTIONS } from '../config';
+import { t, pick, pageHref, getLocale, formatDate } from '../i18n/index.ts';
+const locale = getLocale(Astro);
+
+const events = (await safeCollection('events')).filter((e) => !e.data.draft);
+const speakers = await safeCollection('speakers');
+const rows = collectTalks(events, speakers).filter((r) => r.slides);
+const sec = SECTIONS.presentations;
+const fmt = (d: Date) => formatDate(d, locale, { month: 'short', day: 'numeric', year: 'numeric' });
+const isLocal = (u: string) => u.startsWith('/') && !u.startsWith('//');
+---
+
+<BaseLayout title={pick(locale, sec.title)} description={pick(locale, sec.lead)}>
+  <PageHero title={pick(locale, sec.title)} lead={pick(locale, sec.lead)} />
+  <section class="g-bg-white g-section">
+    <div class="g-container">
+      {rows.length === 0 ? (
+        <div class="g-empty">
+          <p class="g-lead">{t(locale, 'presentationsEmpty')}</p>
+          <a class="g-btn g-btn--outline" href={pageHref(locale, '/give-a-talk/')}>{t(locale, 'presentationsGive')}</a>
+        </div>
+      ) : (
+        <div class="g-stack" style="gap:var(--space-3)">
+          {rows.map((talk) => (
+            <div class="g-talk">
+              <div class="g-talk__title">{talk.title} {talk.mock && <MockBadge />}</div>
+              {talk.speakerName && (
+                <div class="g-talk__by"><i class="fa-solid fa-microphone-lines" aria-hidden="true"></i> {talk.speakerSlug ? <a href={pageHref(locale, `/speakers/${talk.speakerSlug}/`)}>{talk.speakerName}</a> : talk.speakerName}</div>
+              )}
+              <div class="g-talk__event"><i class="fa-solid fa-calendar-day" aria-hidden="true"></i> <a href={pageHref(locale, `/events/${talk.eventId}/`)}>{talk.eventTitle}</a> · {fmt(talk.date)}</div>
+              <div class="g-row" style="gap:var(--space-2)">
+                {isLocal(talk.slides!)
+                  ? <a class="g-btn g-btn--sm g-btn--outline" href={talk.slides}><i class="fa-solid fa-file-lines" aria-hidden="true"></i> {t(locale, 'openSlides')}</a>
+                  : <a class="g-btn g-btn--sm g-btn--outline" href={talk.slides} rel="noopener" target="_blank"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> {t(locale, 'openSlides')}</a>}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

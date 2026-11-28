@@ -91,6 +91,7 @@ its entry files from both `src/pages/` and `src/pages/en/`:
 | `tags` | `tags/[tag]/[...page].astro` |
 | `authors` | `authors/[slug].astro` |
 | `talks` | `talks/[...page].astro` |
+| `presentations` | `presentations/index.astro` |
 | `speakers` | `speakers/index.astro`, `speakers/[slug].astro` |
 | `venues` | `venues/index.astro`, `venues/[slug].astro` |
 | `organizers` | `organizers/[...page].astro`, `organizers/[slug].astro` |

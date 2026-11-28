@@ -57,7 +57,7 @@ Every mock carries `mock: true` and shows `<MockBadge />`; mock pages and docs s
 
 ### Talk decks
 
-`public/slides/` holds standalone talk decks: self-contained HTML files with `noindex`, served as they are and not in the sitemap. A deck carries its own language switch (text pairs marked `data-l="hr"`/`data-l="en"`), so the bilingual and no-literal-text rules do not apply to them; do not add twins or `ui.ts` keys for them.
+`public/slides/` holds standalone talk decks: self-contained HTML files with `noindex`, served as they are and not in the sitemap. A deck carries its own language switch (text pairs marked `data-l="hr"`/`data-l="en"`), so the bilingual and no-literal-text rules do not apply to them; do not add twins or `ui.ts` keys for them. A deck is listed on `/presentations/` by putting its path in the `slides` field of its event.
 
 ### Theme files
 
